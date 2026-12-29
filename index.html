@@ -1,0 +1,2439 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ưu Đãi Cực Lớn - Chương Trình Nhận Quà 30 Ngày</title>
+    <!-- Tải font chữ Inter thanh mảnh, hiện đại giống mẫu -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           1. BIẾN MÀU SẮC & CÀI ĐẶT CƠ BẢN (TÔNG SÁNG HIỆN ĐẠI, DỄ NHÌN)
+           ========================================================================== */
+        :root {
+            --banner-bg-dark: #0284c7;
+            --bg-page: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-label: #334155;
+            --text-hover: #d97706;
+            --line-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ==========================================================================
+           2. BANNER ĐẦU TRANG ("ƯU ĐÃI CỰC LỚN" - TÔNG SÁNG SANG TRỌNG, RÕ NÉT)
+           ========================================================================== */
+        .top-banner {
+            position: relative;
+            width: 100%;
+            min-height: 220px;
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 45%, #e0f2fe 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 36px 20px;
+            border-bottom: 3px solid #f59e0b;
+        }
+
+        .top-banner::before {
+            content: "";
+            position: absolute;
+            width: 600px;
+            height: 260px;
+            background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.85) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .top-banner::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: 
+                radial-gradient(circle at 15% 25%, rgba(245, 158, 11, 0.12) 0%, transparent 25%),
+                radial-gradient(circle at 85% 75%, rgba(14, 165, 233, 0.12) 0%, transparent 25%);
+            pointer-events: none;
+        }
+
+        .banner-badge {
+            position: relative;
+            z-index: 2;
+            background: linear-gradient(90deg, #ea580c, #f59e0b);
+            color: #ffffff;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 6px 20px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
+        }
+
+        .banner-title {
+            position: relative;
+            z-index: 2;
+            font-size: 3.1rem;
+            font-weight: 800;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            text-align: center;
+            line-height: 1.2;
+            background: linear-gradient(180deg, #b45309 0%, #d97706 60%, #ea580c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 4px rgba(255, 255, 255, 0.9));
+        }
+
+        .banner-subtitle {
+            position: relative;
+            z-index: 2;
+            color: #475569;
+            font-size: 1rem;
+            font-weight: 500;
+            margin-top: 10px;
+            text-align: center;
+            letter-spacing: 0.3px;
+        }
+
+        /* ==========================================================================
+           2.5. THANH CÔNG CỤ CHUYỂN NHANH GIỮA CÁC MỤC LỚN (STICKY NAV)
+           ========================================================================== */
+        .quick-nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--line-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+            padding: 12px 16px;
+        }
+
+        .quick-nav-inner {
+            max-width: 1060px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .quick-nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 15px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-main);
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            transition: all 0.2s ease;
+        }
+
+        .quick-nav-btn:hover {
+            background-color: var(--banner-bg-dark);
+            color: #ffffff;
+            border-color: var(--banner-bg-dark);
+            transform: translateY(-1px);
+        }
+
+        .quick-nav-btn.highlight {
+            background-color: #fffbeb;
+            color: #b45309;
+            border-color: #fcd34d;
+        }
+
+        .quick-nav-btn.highlight:hover {
+            background-color: #d97706;
+            color: #ffffff;
+            border-color: #d97706;
+        }
+
+        .quick-nav-btn.sports {
+            background-color: #ecfdf5;
+            color: #047857;
+            border-color: #6ee7b7;
+        }
+
+        .quick-nav-btn.sports:hover {
+            background-color: #059669;
+            color: #ffffff;
+            border-color: #059669;
+        }
+
+        .quick-nav-btn.gift {
+            background-color: #f5f3ff;
+            color: #6d28d9;
+            border-color: #ddd6fe;
+        }
+
+        .quick-nav-btn.gift:hover {
+            background-color: #7c3aed;
+            color: #ffffff;
+            border-color: #7c3aed;
+        }
+
+        /* ==========================================================================
+           3. KHUNG DANH SÁCH (NỀN TRẮNG SÁNG SỦA + ĐƯỜNG KẺ NHẸ NHÀNG)
+           ========================================================================== */
+        .container {
+            width: 100%;
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 25px 20px 60px 20px;
+        }
+
+        .weekly-section,
+        .sports-section,
+        .gift-section,
+        #muc-uu-dai-thang {
+            background-color: var(--bg-card);
+            border-radius: 14px;
+            padding: 24px 28px;
+            box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+            border: 1px solid #f1f5f9;
+            margin-bottom: 32px;
+        }
+
+        /* Từng hàng tương ứng với 1 ngày hoặc 1 gói ưu đãi */
+        .day-row {
+            display: flex;
+            align-items: flex-start;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--line-color);
+            gap: 40px;
+        }
+
+        .day-row:last-child {
+            border-bottom: none;
+            padding-bottom: 6px;
+        }
+
+        /* Cột bên trái hiển thị chữ nhãn */
+        .day-label {
+            width: 115px;
+            flex-shrink: 0;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-main);
+            padding-top: 6px;
+        }
+
+        /* Cột bên phải chứa danh sách các ô ảnh + nội dung bên dưới */
+        .items-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            flex-grow: 1;
+        }
+
+        /* Thẻ link bao bọc CẢ ẢNH VÀ CHỮ BÊN DƯỚI */
+        .promo-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 82px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .promo-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .promo-item:hover .promo-text {
+            color: var(--text-hover);
+            font-weight: 600;
+        }
+
+        /* Khung hình ảnh vuông nhỏ gọn tông sáng */
+        .promo-thumb {
+            width: 76px;
+            height: 62px;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+        }
+
+        .promo-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Phần chữ nội dung nằm ngay dưới ảnh (ví dụ: xx88) */
+        .promo-text {
+            margin-top: 7px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-label);
+            text-align: center;
+            word-break: break-word;
+            transition: color 0.2s ease;
+        }
+
+        /* ==========================================================================
+           3.5. TIÊU ĐỀ CÁC MỤC LỚN
+           ========================================================================== */
+        .section-heading {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding-bottom: 14px;
+            margin-top: 0;
+            margin-bottom: 8px;
+            border-bottom: 2px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .section-badge {
+            font-size: 0.8rem;
+            font-weight: 600;
+            background-color: #fef3c7;
+            color: #b45309;
+            padding: 4px 10px;
+            border-radius: 4px;
+            border: 1px solid #fde68a;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+
+        .section-badge.sports-badge {
+            background-color: #d1fae5;
+            color: #047857;
+            border-color: #a7f3d0;
+        }
+
+        .section-badge.gift-badge {
+            background-color: #ede9fe;
+            color: #6d28d9;
+            border-color: #ddd6fe;
+        }
+
+        .weekly-section .promo-item,
+        .sports-section .promo-item,
+        .gift-section .promo-item {
+            width: 115px;
+        }
+
+        .weekly-section .promo-thumb,
+        .sports-section .promo-thumb,
+        .gift-section .promo-thumb {
+            width: 105px;
+            height: 75px;
+        }
+
+        #muc-uu-dai-tuan,
+        #muc-uu-dai-thang,
+        #muc-uu-dai-the-thao,
+        #muc-uu-dai-qua-tang {
+            scroll-margin-top: 72px;
+        }
+
+        /* ==========================================================================
+           3.6. LỊCH CHỌN NHANH 30 NGÀY (CALENDAR JUMP)
+           ========================================================================== */
+        .month-calendar {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 14px 0 18px 0;
+        }
+
+        .month-calendar-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-label);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(10, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .calendar-day-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 4px;
+            border-radius: 8px;
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: var(--text-main);
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .calendar-day-btn:hover {
+            background-color: var(--banner-bg-dark);
+            border-color: var(--banner-bg-dark);
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(2, 132, 199, 0.2);
+        }
+
+        .day-row[id^="ngay-"] {
+            scroll-margin-top: 84px;
+        }
+
+        /* ==========================================================================
+           4. CHÂN TRANG (FOOTER)
+           ========================================================================== */
+        footer {
+            border-top: 1px solid var(--line-color);
+            background-color: #ffffff;
+            padding: 24px 20px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        /* ==========================================================================
+           5. TỐI ƯU HIỂN THỊ TRÊN ĐIỆN THOẠI (RESPONSIVE)
+           ========================================================================== */
+        @media (max-width: 600px) {
+            .top-banner {
+                min-height: 195px;
+                padding: 26px 15px;
+            }
+            .banner-title {
+                font-size: 2rem;
+                letter-spacing: 1.5px;
+            }
+            .banner-subtitle {
+                font-size: 0.88rem;
+            }
+            .weekly-section,
+            .sports-section,
+            .gift-section,
+            #muc-uu-dai-thang {
+                padding: 18px 16px;
+            }
+            .day-row {
+                flex-direction: column;
+                gap: 14px;
+                padding: 18px 0;
+            }
+            .day-label {
+                width: 100%;
+                font-weight: 600;
+                padding-top: 0;
+            }
+            .items-list {
+                gap: 16px;
+            }
+            .calendar-grid {
+                grid-template-columns: repeat(6, minmax(0, 1fr));
+                gap: 6px;
+            }
+            .calendar-day-btn {
+                padding: 7px 2px;
+                font-size: 0.82rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BANNER TIÊU ĐỀ TRÊN CÙNG -->
+    <header class="top-banner">
+        <span class="banner-badge">🔥 Sự Kiện Đặc Biệt 🔥</span>
+        <h1 class="banner-title">ƯU ĐÃI CỰC LỚN</h1>
+        <p class="banner-subtitle">Tổng hợp khuyến mãi hấp dẫn theo tuần, thể thao, quà tặng và 30 ngày trong tháng</p>
+    </header>
+
+    <!-- THANH CÔNG CỤ CHUYỂN ĐẾN NHANH CÁC MỤC LỚN -->
+    <nav class="quick-nav" aria-label="Điều hướng nhanh">
+        <div class="quick-nav-inner">
+            <a href="#muc-uu-dai-tuan" class="quick-nav-btn highlight">
+                💰 Ưu Đãi Tuần (Nạp 100 Tặng 50)
+            </a>
+            <a href="#muc-uu-dai-the-thao" class="quick-nav-btn sports">
+                ⚽ Ưu Đãi Thể Thao
+            </a>
+            <a href="#muc-uu-dai-qua-tang" class="quick-nav-btn gift">
+                🎁 Ưu Đãi Quà Tặng
+            </a>
+            <a href="#muc-uu-dai-thang" class="quick-nav-btn">
+                📅 Ưu Đãi Tháng (30 Ngày)
+            </a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <!-- ==================================================================
+             PHẦN 1: ƯU ĐÃI NẠP 100 TẶNG 50 (TỪ THỨ 2 ĐẾN CHỦ NHẬT)
+             ================================================================== -->
+        <section id="muc-uu-dai-tuan" class="weekly-section">
+            <h2 class="section-heading">
+                <span>Ưu Đãi Tuần: Nạp 100 Tặng 50 <span style="font-size: 0.9rem; font-weight: 600; color: #b45309; text-transform: none; letter-spacing: 0;">(Chỉ nổ hũ và bắn cá)</span></span>
+                <span class="section-badge">Thứ 2 - Chủ Nhật</span>
+            </h2>
+
+            <!-- THỨ 2 -->
+            <div class="day-row">
+                <div class="day-label">Thứ 2</div>
+                <div class="items-list">
+                    <a href="http://gioithieu.xx88.fun/?referralCode=rro1570" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #bae6fd;">
+                            <svg viewBox="0 0 210 150" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="skyGradWeekly" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#7dd3fc"/>
+                                        <stop offset="100%" stop-color="#e0f2fe"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="210" height="150" fill="url(#skyGradWeekly)"/>
+                                <circle cx="30" cy="25" r="2.5" fill="#ffffff" opacity="0.85"/>
+                                <circle cx="95" cy="18" r="2" fill="#ffffff" opacity="0.75"/>
+                                <circle cx="175" cy="28" r="3" fill="#ffffff" opacity="0.9"/>
+                                <path d="M125 150 L142 108 L156 116 L172 95 L188 150 Z" fill="#dc2626"/>
+                                <polygon points="182,150 198,85 210,150" fill="#15803d"/>
+                                <text x="105" y="96" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="60" fill="#0284c7" stroke="#ffffff" stroke-width="2" letter-spacing="-2">XX88</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">Nạp 100 tặng 50<br>xx88</span>
+                    </a>
+
+                    <a href="http://gioithieu.bete39.com/?referralCode=eba6861" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #ffedd5;">
+                            <svg viewBox="0 0 300 115" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="e39BgWeekly" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#ffedd5"/>
+                                        <stop offset="65%" stop-color="#fff7ed"/>
+                                        <stop offset="100%" stop-color="#ffffff"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="300" height="115" fill="url(#e39BgWeekly)"/>
+                                <circle cx="48" cy="24" r="3.5" fill="#ffffff" opacity="0.8"/>
+                                <circle cx="148" cy="18" r="3" fill="#ffffff" opacity="0.75"/>
+                                <circle cx="255" cy="28" r="4" fill="#ffffff" opacity="0.8"/>
+                                <!-- Chữ E39 hình khối vuông vức màu cam tươi đậm nét -->
+                                <g fill="#f97316" transform="translate(14, 14)">
+                                    <!-- Chữ E -->
+                                    <path d="M0,0 H78 V20 H22 V34 H72 V52 H22 V67 H78 V87 H0 Z"/>
+                                    <!-- Số 3 bo góc công nghiệp -->
+                                    <path d="M108,0 H156 C168,0 174,6 174,18 V33 C174,39 170,42 164,43.5 C170,45 174,48 174,54 V69 C174,81 168,87 156,87 H108 C96,87 90,81 90,69 V58 H112 V67 H152 V53 H118 V34 H152 V20 H112 V29 H90 V18 C90,6 96,0 108,0 Z"/>
+                                    <!-- Số 9 bo góc công nghiệp -->
+                                    <path d="M204,0 H252 C264,0 270,6 270,18 V69 C270,81 264,87 252,87 H192 V67 H248 V53 H204 C192,53 186,47 186,35 V18 C186,6 192,0 204,0 Z M208,20 V34 H248 V20 Z"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <span class="promo-text">Nạp 100 tặng 50<br>e39</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- THỨ 3 -->
+            <div class="day-row">
+                <div class="day-label">Thứ 3</div>
+                <div class="items-list">
+                    <a href="https://ssb33.com/?id=469027642" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #fef08a;">
+                            <svg viewBox="0 0 320 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="b33BgWeekly" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#fef08a"/>
+                                        <stop offset="78%" stop-color="#fef9c3"/>
+                                        <stop offset="100%" stop-color="#ffffff"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="320" height="120" fill="url(#b33BgWeekly)"/>
+                                <circle cx="80" cy="20" r="3" fill="#ffffff" opacity="0.75"/>
+                                <circle cx="265" cy="36" r="4" fill="#ffffff" opacity="0.7"/>
+                                <path d="M0,104 Q90,94 185,106 T320,100 L320,120 L0,120 Z" fill="#ffffff" opacity="0.85"/>
+                                <!-- Biểu tượng chữ S cách điệu màu xanh lá đậm bên trái -->
+                                <g fill="#15803d" transform="translate(12, 12)">
+                                    <path d="M56,2 L12,26 C4,31 2,38 2,48 L2,64 C2,72 6,78 13,81 L13,60 C13,54 16,50 22,47 L56,28 C61,25 63,20 63,13 L63,5 C63,1 59,0 56,2 Z"/>
+                                    <path d="M18,96 L62,72 C70,67 72,60 72,50 L72,34 C72,26 68,20 61,17 L61,38 C61,44 58,48 52,51 L18,70 C13,73 11,78 11,85 L11,93 C11,97 15,98 18,96 Z"/>
+                                </g>
+                                <!-- Chữ B33 màu xanh lá đậm nét -->
+                                <text x="200" y="92" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="84" fill="#15803d" letter-spacing="-2">B33</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">Nạp 100 tặng 50<br>b33</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- THỨ 4 (ĐỂ TRỐNG - KHÔNG CÓ KHUYẾN MÃI) -->
+            <div class="day-row">
+                <div class="day-label">Thứ 4</div>
+                <div class="items-list"></div>
+            </div>
+
+            <!-- THỨ 5 -->
+            <div class="day-row">
+                <div class="day-label">Thứ 5</div>
+                <div class="items-list">
+                    <a href="http://gioithieu.gov79.com/?referralCode=rsy3970" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #f8fafc;">
+                            <svg viewBox="0 0 260 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="260" height="120" fill="#f8fafc"/>
+                                <!-- Họa tiết bông tuyết xanh nhạt mờ nền -->
+                                <g stroke="#bae6fd" stroke-width="4" stroke-linecap="round" opacity="0.65">
+                                    <line x1="115" y1="8" x2="115" y2="62"/>
+                                    <line x1="92" y1="21" x2="138" y2="49"/>
+                                    <line x1="138" y1="21" x2="92" y2="49"/>
+                                </g>
+                                <!-- Cây thông Noel nhỏ bên phải -->
+                                <polygon points="222,6 184,54 202,54 176,92 196,92 170,120 260,120 260,52" fill="#4d7c0f" opacity="0.72"/>
+                                <circle cx="236" cy="36" r="5" fill="#dc2626"/>
+                                <circle cx="250" cy="74" r="7" fill="#dc2626"/>
+                                <circle cx="206" cy="48" r="3.5" fill="#fef08a"/>
+                                <!-- Chữ V79 xanh dương sáng đậm -->
+                                <text x="130" y="96" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="88" fill="#1d9bf0" letter-spacing="-3">V79</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">Nạp 100 tặng 50<br>v79</span>
+                    </a>
+
+                    <a href="https://ad88vip7.com/?id=642030549" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #e0f7fa;">
+                            <svg viewBox="0 0 320 115" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="ad88BgWeekly" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#cffafe"/>
+                                        <stop offset="50%" stop-color="#f0fdfa"/>
+                                        <stop offset="100%" stop-color="#e0f2fe"/>
+                                    </linearGradient>
+                                    <linearGradient id="ad88GreenWeekly" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#15803d"/>
+                                        <stop offset="100%" stop-color="#065f46"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="320" height="115" fill="url(#ad88BgWeekly)"/>
+                                <!-- Chữ A cách điệu nghiêng -->
+                                <polygon points="62,20 86,20 96,95 75,95 67,38 34,95 12,95" fill="url(#ad88GreenWeekly)"/>
+                                <!-- Chữ D cách điệu tách nét ngang -->
+                                <path d="M104,20 L138,20 C166,20 182,36 178,58 C174,80 156,95 128,95 L98,95 L106,44 L125,44 L120,76 L130,76 C146,76 156,68 158,58 C160,46 151,38 136,38 L101,38 Z" fill="url(#ad88GreenWeekly)"/>
+                                <!-- Số 88 nghiêng đậm -->
+                                <text x="242" y="94" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-style="italic" font-size="94" fill="url(#ad88GreenWeekly)" letter-spacing="-4">88</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">Nạp 100 tặng 50<br>ad88</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- THỨ 6 -->
+            <div class="day-row">
+                <div class="day-label">Thứ 6</div>
+                <div class="items-list"></div>
+            </div>
+
+            <!-- THỨ 7 -->
+            <div class="day-row">
+                <div class="day-label">Thứ 7</div>
+                <div class="items-list">
+                    <a href="https://13llwin.com/?id=194716737" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #f0f9ff;">
+                            <svg viewBox="0 0 210 150" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="llwinWeeklyBg" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#e0f2fe"/>
+                                        <stop offset="50%" stop-color="#ffffff"/>
+                                        <stop offset="100%" stop-color="#dbeafe"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="210" height="150" fill="url(#llwinWeeklyBg)"/>
+                                <text x="105" y="96" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-style="italic" font-size="56" fill="#1d63ed" letter-spacing="-2">LLwin</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">Nạp 100 tặng 50<br>llwin</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- CHỦ NHẬT -->
+            <div class="day-row">
+                <div class="day-label">Chủ Nhật</div>
+                <div class="items-list"></div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             PHẦN 2: ƯU ĐÃI THỂ THAO (CÁ CƯỢC BÓNG ĐÁ & THỂ THAO)
+             ================================================================== -->
+        <section id="muc-uu-dai-the-thao" class="sports-section">
+            <h2 class="section-heading">
+                <span>Ưu Đãi Thể Thao <span style="font-size: 0.9rem; font-weight: 600; color: #047857; text-transform: none; letter-spacing: 0;">(Bóng đá &amp; Thể thao trực tuyến)</span></span>
+                <span class="section-badge sports-badge">Hoàn Trả &amp; Thưởng Nạp Thể Thao</span>
+            </h2>
+
+            <div class="day-row">
+                <div class="day-label">Thể Thao</div>
+                <div class="items-list">
+                    <a href="https://w9.vtyv06.net/?referCode=1WOXCS&inviteName=lu********92&site=vietnam&language=vi_vi" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #181a1f;">
+                            <svg viewBox="0 0 320 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="320" height="120" fill="#181a1f"/>
+                                <!-- Quả bóng đá màu cam bên trái -->
+                                <g transform="translate(52, 60)">
+                                    <circle cx="0" cy="0" r="42" fill="#f97316"/>
+                                    <circle cx="0" cy="0" r="39" fill="none" stroke="#181a1f" stroke-width="2.5"/>
+                                    <!-- Ngũ giác giữa -->
+                                    <polygon points="0,-16 15,-5 9,13 -9,13 -15,-5" fill="#181a1f"/>
+                                    <!-- Các ngũ giác rìa -->
+                                    <polygon points="0,-39 -12,-31 12,-31" fill="#181a1f"/>
+                                    <polygon points="36,-14 25,-22 27,-4" fill="#181a1f"/>
+                                    <polygon points="-36,-14 -25,-22 -27,-4" fill="#181a1f"/>
+                                    <polygon points="24,30 14,22 28,16" fill="#181a1f"/>
+                                    <polygon points="-24,30 -14,22 -28,16" fill="#181a1f"/>
+                                    <!-- Đường nối múi bóng -->
+                                    <line x1="0" y1="-16" x2="0" y2="-32" stroke="#181a1f" stroke-width="3"/>
+                                    <line x1="15" y1="-5" x2="28" y2="-12" stroke="#181a1f" stroke-width="3"/>
+                                    <line x1="-15" y1="-5" x2="-28" y2="-12" stroke="#181a1f" stroke-width="3"/>
+                                    <line x1="9" y1="13" x2="18" y2="24" stroke="#181a1f" stroke-width="3"/>
+                                    <line x1="-9" y1="13" x2="-18" y2="24" stroke="#181a1f" stroke-width="3"/>
+                                    <!-- Dải chữ V cam ôm lấy quả bóng -->
+                                    <path d="M-44,-4 C-36,-22 -14,-18 -2,20 L14,-16 C18,-25 32,-22 28,-8 L2,46 L-12,46 C-18,12 -32,-8 -44,-4 Z" fill="#f97316" stroke="#181a1f" stroke-width="3" stroke-linejoin="round"/>
+                                </g>
+                                <!-- Chữ SPORT màu cam tươi in nghiêng -->
+                                <text x="208" y="82" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-style="italic" font-size="56" fill="#f97316" letter-spacing="-1">SPORT</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">Ưu đãi Thể Thao<br>V SPORT</span>
+                    </a>
+
+                    <a href="https://aoook1e.top/vit/entry/login/?type=reg&state=rfc&code=118780191" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #ffffff;">
+                            <svg viewBox="0 0 210 150" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="210" height="150" fill="#ffffff"/>
+                                <circle cx="58" cy="75" r="28" fill="none" stroke="#37a343" stroke-width="13"/>
+                                <polygon points="58,61 61.5,70.5 71.5,70.8 63.6,76.8 66.4,86.5 58,80.8 49.6,86.5 52.4,76.8 44.5,70.8 54.5,70.5" fill="#37a343"/>
+                                <text x="142" y="102" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="76" fill="#37a343" letter-spacing="-3">K9</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">Ưu đãi Thể Thao<br>OK9</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             PHẦN 4: ƯU ĐÃI QUÀ TẶNG
+             ================================================================== -->
+        <section id="muc-uu-dai-qua-tang" class="gift-section">
+            <h2 class="section-heading">
+                <span>Ưu Đãi Quà Tặng <span style="font-size: 0.9rem; font-weight: 600; color: #6d28d9; text-transform: none; letter-spacing: 0;">(Tích điểm đổi quà)</span></span>
+                <span class="section-badge gift-badge">Quà Tặng Tri Ân VIP</span>
+            </h2>
+
+            <!-- DANH SÁCH ƯU ĐÃI QUÀ TẶNG -->
+            <div class="day-row">
+                <div class="day-label">Quà Tặng VIP</div>
+                <div class="items-list">
+                    <a href="https://13llwin.com/?id=194716737" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #f0f9ff;">
+                            <svg viewBox="0 0 210 150" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="llwinGiftBg" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#e0f2fe"/>
+                                        <stop offset="50%" stop-color="#ffffff"/>
+                                        <stop offset="100%" stop-color="#dbeafe"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="210" height="150" fill="url(#llwinGiftBg)"/>
+                                <text x="105" y="96" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-style="italic" font-size="56" fill="#1d63ed" letter-spacing="-2">LLwin</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">Ưu đãi Quà Tặng<br>LLwin</span>
+                    </a>
+
+                    <a href="https://gioithieu.qqasdzxc.com/?referralCode=huu0130" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #046316;">
+                            <svg viewBox="0 0 240 110" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="240" height="110" fill="#046316"/>
+                                <text x="120" y="84" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-style="italic" font-size="72" fill="#ffd700" letter-spacing="-2">QQ88</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">Ưu đãi Quà Tặng<br>QQ88</span>
+                    </a>
+
+                    <a href="https://1hihitamtam.com/Register?r=WM4XV4" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #f0f9ff;">
+                            <svg viewBox="0 0 260 110" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="hi88GiftBg" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#f8fafc"/>
+                                        <stop offset="100%" stop-color="#e0f2fe"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="260" height="110" fill="url(#hi88GiftBg)"/>
+                                <g fill="#1998d5" transform="translate(14, 10)">
+                                    <path d="M18,5 C13,6 11,11 13,17 L24,49 L34,46 L25,13 C23,7 21,4 18,5 Z"/>
+                                    <path d="M44,3 C40,3 38,6 37,12 L33,47 L43,48 L49,14 C50,8 48,3 44,3 Z"/>
+                                    <rect x="6" y="42" width="15" height="10" rx="5" transform="rotate(-15 13 47)"/>
+                                    <rect x="4" y="52" width="16" height="10" rx="5" transform="rotate(-10 12 57)"/>
+                                    <path d="M21,45 C29,43 44,44 47,54 C49,61 45,67 35,66 L23,64 C19,63 18,47 21,45 Z" stroke="#f0f9ff" stroke-width="1.5"/>
+                                    <path d="M11,62 C11,76 17,86 30,86 C42,86 48,77 48,63 C44,68 35,69 25,67 C18,65 14,64 11,62 Z"/>
+                                </g>
+                                <text x="166" y="84" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-style="italic" font-size="64" fill="#1998d5" letter-spacing="-2.5">Hi88</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">Ưu đãi Quà Tặng<br>Hi88</span>
+                    </a>
+
+                    <a href="https://gg8844.com/?id=485400741" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #f8fafc;">
+                            <svg viewBox="0 0 210 150" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="210" height="150" fill="#f8fafc"/>
+                                <text x="105" y="98" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="56" fill="#14b8a6" letter-spacing="-2">GG88</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">Ưu đãi Quà Tặng<br>GG88</span>
+                    </a>
+
+                    <a href="http://gioithieu.rr3366.com/?referralCode=yxz7811" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #2589f5;">
+                            <svg viewBox="0 0 210 150" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="210" height="150" fill="#2589f5"/>
+                                <path d="M132 34 C122 34 118 22 128 20 C134 19 136 27 132 30 M188 34 C198 34 202 22 192 20 C186 19 184 27 188 30 M132 34 Q146 28 160 34 Q174 28 188 34 M145 32 C140 16 152 10 160 22 C168 10 180 16 175 32 M160 22 L160 11" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="160" cy="8" r="2.5" fill="#ffffff"/>
+                                <text x="64" y="114" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="78" fill="#ffffff" letter-spacing="-4">RR</text>
+                                <text x="160" y="114" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="72" fill="#ffffff" letter-spacing="-3">88</text>
+                                <path d="M12 102 Q75 68 142 98 Q75 78 12 102 Z" fill="#ffffff"/>
+                            </svg>
+                        </div>
+                        <span class="promo-text">Ưu đãi Quà Tặng<br>RR88</span>
+                    </a>
+
+                    <a href="https://www.1cjuu8nk.love/?af=luckysun239" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #179bd7;">
+                            <svg viewBox="0 0 260 110" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="260" height="110" fill="#179bd7"/>
+                                <path d="M18,22 C18,12 26,10 36,13 L82,36 C93,42 93,68 82,74 L36,97 C26,100 18,98 18,88 Z" fill="#ffffff"/>
+                                <path d="M56,16 L66,16 L66,68 C66,84 55,91 41,91 C31,91 25,86 23,78 L33,73 C35,78 38,80 42,80 C50,80 56,75 56,66 Z" fill="#179bd7"/>
+                                <text x="174" y="76" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="800" font-size="48" fill="#ffffff" letter-spacing="-1">Jun88</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">Ưu đãi Quà Tặng<br>Jun88</span>
+                    </a>
+
+                    <a href="http://gioithieu.008mm88.com/?referralCode=dze5518" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #b91c1c;">
+                            <svg viewBox="0 0 210 150" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="210" height="150" fill="#b91c1c"/>
+                                <text x="105" y="98" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="56" fill="#ffffff" letter-spacing="-2">MM88</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">Ưu đãi Quà Tặng<br>MM88</span>
+                    </a>
+
+                    <a href="http://gioithieu.xx88.fun/?referralCode=rro1570" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #bae6fd;">
+                            <svg viewBox="0 0 210 150" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="skyGradGift" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#7dd3fc"/>
+                                        <stop offset="100%" stop-color="#e0f2fe"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="210" height="150" fill="url(#skyGradGift)"/>
+                                <circle cx="30" cy="25" r="2.5" fill="#ffffff" opacity="0.85"/>
+                                <circle cx="95" cy="18" r="2" fill="#ffffff" opacity="0.75"/>
+                                <circle cx="175" cy="28" r="3" fill="#ffffff" opacity="0.9"/>
+                                <path d="M125 150 L142 108 L156 116 L172 95 L188 150 Z" fill="#dc2626"/>
+                                <polygon points="182,150 198,85 210,150" fill="#15803d"/>
+                                <text x="105" y="96" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="60" fill="#0284c7" stroke="#ffffff" stroke-width="2" letter-spacing="-2">XX88</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">Ưu đãi Quà Tặng<br>XX88</span>
+                    </a>
+
+                    <a href="https://www.homef168.vip/?id=137643564" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #ffffff;">
+                            <svg viewBox="0 0 260 110" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="260" height="110" fill="#ffffff"/>
+                                <path d="M58,8 L14,56 L36,56 L22,98 L74,45 L51,45 Z" fill="#f97316"/>
+                                <path d="M36,41 L58,41 L54,48 L41,48 L39,53 L50,53 L47,59 L36,59 L31,72 L25,72 Z" fill="#ffffff"/>
+                                <text x="165" y="81" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="60" fill="#f97316" letter-spacing="-2">F168</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">Ưu đãi Quà Tặng<br>F168</span>
+                    </a>
+
+                    <a href="https://sssh96.cc?r=GZ0EOR" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #f0f9ff;">
+                            <svg viewBox="0 0 280 110" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="shbetGiftBg" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#f8fafc"/>
+                                        <stop offset="60%" stop-color="#e0f7fa"/>
+                                        <stop offset="100%" stop-color="#ffffff"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="280" height="110" fill="url(#shbetGiftBg)"/>
+                                <rect x="20" y="21" width="66" height="66" rx="12" fill="#0095b6" transform="rotate(45 53 54)"/>
+                                <g fill="none" stroke="#ffffff" stroke-linecap="round">
+                                    <path d="M38,34 L38,74 M68,34 L68,74" stroke-width="5"/>
+                                    <path d="M33,34 L43,34 M33,74 L43,74 M63,34 L73,34 M63,74 L73,74" stroke-width="2.5"/>
+                                    <path d="M62,38 C53,32 42,38 44,47 C46,55 62,53 63,62 C64,71 51,76 42,70" stroke-width="4.2"/>
+                                </g>
+                                <text x="184" y="74" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-style="italic" font-size="44" fill="#0095b6" letter-spacing="-1">SH BET</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">Ưu đãi Quà Tặng<br>SHBET</span>
+                    </a>
+
+                    <a href="https://aoook1e.top/vit/entry/login/?type=reg&state=rfc&code=118780191" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #ffffff;">
+                            <svg viewBox="0 0 210 150" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="210" height="150" fill="#ffffff"/>
+                                <circle cx="58" cy="75" r="28" fill="none" stroke="#37a343" stroke-width="13"/>
+                                <polygon points="58,61 61.5,70.5 71.5,70.8 63.6,76.8 66.4,86.5 58,80.8 49.6,86.5 52.4,76.8 44.5,70.8 54.5,70.5" fill="#37a343"/>
+                                <text x="142" y="102" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="76" fill="#37a343" letter-spacing="-3">K9</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">Ưu đãi Quà Tặng<br>OK9</span>
+                    </a>
+
+                    <a href="https://d2ff882.top?r=1DLPX3" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #e0f2fe;">
+                            <svg viewBox="0 0 300 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="f8betSnowGift" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#bae6fd"/>
+                                        <stop offset="65%" stop-color="#e0f2fe"/>
+                                        <stop offset="100%" stop-color="#f0f9ff"/>
+                                    </linearGradient>
+                                    <linearGradient id="f8SilverGift" x1="0" y1="0" x2="1" y2="0">
+                                        <stop offset="0%" stop-color="#e2e8f0"/>
+                                        <stop offset="50%" stop-color="#ffffff"/>
+                                        <stop offset="100%" stop-color="#94a3b8"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="300" height="120" fill="url(#f8betSnowGift)"/>
+                                <circle cx="105" cy="18" r="3" fill="#ffffff" opacity="0.9"/>
+                                <circle cx="268" cy="24" r="2.5" fill="#ffffff" opacity="0.8"/>
+                                <circle cx="142" cy="96" r="2.5" fill="#ffffff" opacity="0.85"/>
+                                <!-- Đa giác xanh dương đậm -->
+                                <polygon points="48,10 86,28 96,70 70,104 26,104 4,70 14,28" fill="#0044cc"/>
+                                <!-- Biểu tượng F8 cách điệu -->
+                                <path d="M22,36 C24,26 34,24 82,24 L79,32 L38,32 L34,46 L60,46 L57,54 L31,54 L22,86 L12,86 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+                                <path d="M24,25 C28,22 36,21 82,21 L80,27 L34,27 Z" fill="url(#f8SilverGift)" stroke="#0f172a" stroke-width="1.5"/>
+                                <path d="M54,36 C68,36 76,42 74,50 C72,56 66,58 60,59 C68,61 72,67 70,75 C67,84 56,88 44,88 C34,88 28,83 30,75 C32,68 38,63 46,60 C40,57 38,52 40,46 C42,39 48,36 54,36 Z M51,43 C48,43 46,45 45,48 C45,51 47,53 51,53 C55,53 58,51 59,48 C59,45 56,43 51,43 Z M47,65 C42,65 39,68 38,73 C37,78 40,81 46,81 C52,81 56,78 58,73 C59,68 55,65 47,65 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+                                <!-- Chữ F8BET xanh dương đậm -->
+                                <text x="192" y="76" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-style="italic" font-size="48" fill="#0044cc" letter-spacing="-1.5">F8BET</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">Ưu đãi Quà Tặng<br>F8BET</span>
+                    </a>
+
+                    <a href="https://123neb28.com?r=DOKKPK" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #1c1c1e;">
+                            <svg viewBox="0 0 300 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="new88BadgeGift" x1="0" y1="1" x2="1" y2="0">
+                                        <stop offset="0%" stop-color="#f43f5e"/>
+                                        <stop offset="48%" stop-color="#f97316"/>
+                                        <stop offset="100%" stop-color="#f59e0b"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="300" height="120" fill="#1c1c1e"/>
+                                <text x="98" y="82" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="800" font-size="56" fill="#a3a3a3" letter-spacing="-1">NEW</text>
+                                <path d="M206,12 C214,6 226,10 232,18 L272,56 C280,64 280,78 272,86 L246,108 C238,114 224,114 214,108 L184,88 C176,82 175,68 180,58 Z" fill="url(#new88BadgeGift)"/>
+                                <text x="228" y="82" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="56" fill="#ffffff" letter-spacing="-2">88</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">Ưu đãi Quà Tặng<br>NEW88</span>
+                    </a>
+
+                    <a href="https://u888288.xyz/Register?r=0R0Z83D" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #110f0e;">
+                            <svg viewBox="0 0 320 110" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="u888DiamondGift" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#ffffff"/>
+                                        <stop offset="35%" stop-color="#cbd5e1"/>
+                                        <stop offset="68%" stop-color="#f8fafc"/>
+                                        <stop offset="100%" stop-color="#94a3b8"/>
+                                    </linearGradient>
+                                    <linearGradient id="u888OrangeGift" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#ff5722"/>
+                                        <stop offset="55%" stop-color="#f43f1a"/>
+                                        <stop offset="100%" stop-color="#dc2626"/>
+                                    </linearGradient>
+                                    <linearGradient id="u888GoldRimGift" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#fef08a"/>
+                                        <stop offset="50%" stop-color="#eab308"/>
+                                        <stop offset="100%" stop-color="#a16207"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="320" height="110" fill="#110f0e"/>
+                                <g transform="translate(18, 12)">
+                                    <path d="M4,4 L22,4 L22,56 C22,66 28,71 38,71 C48,71 54,66 54,56 L54,4 L72,4 L72,58 C72,77 58,88 38,88 C18,88 4,77 4,58 Z" fill="url(#u888GoldRimGift)" transform="translate(3, 4)"/>
+                                    <path d="M4,4 L22,4 L22,56 C22,66 28,71 38,71 C48,71 54,66 54,56 L54,4 L72,4 L72,58 C72,77 58,88 38,88 C18,88 4,77 4,58 Z" fill="url(#u888DiamondGift)" stroke="url(#u888GoldRimGift)" stroke-width="2"/>
+                                    <polygon points="4,4 16,28 4,56" fill="#ffffff" opacity="0.55"/>
+                                    <polygon points="22,4 16,28 22,56" fill="#64748b" opacity="0.35"/>
+                                    <polygon points="54,4 62,28 54,56" fill="#ffffff" opacity="0.45"/>
+                                    <polygon points="72,4 62,28 72,56" fill="#475569" opacity="0.35"/>
+                                    <polygon points="10,72 38,88 64,72 38,75" fill="#e2e8f0" opacity="0.7"/>
+                                </g>
+                                <text x="204" y="88" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="78" fill="url(#u888GoldRimGift)" stroke="#7c2d12" stroke-width="3" letter-spacing="-2" transform="translate(3, 4)">888</text>
+                                <text x="204" y="88" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="78" fill="url(#u888OrangeGift)" stroke="url(#u888GoldRimGift)" stroke-width="2.2" paint-order="stroke" letter-spacing="-2">888</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">Ưu đãi Quà Tặng<br>U888</span>
+                    </a>
+
+                    <a href="https://xxyioc.com/?id=624177819" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #fce7f3;">
+                            <svg viewBox="0 0 300 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="xx8BgGift" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#fbcfe8"/>
+                                        <stop offset="55%" stop-color="#fdf2f8"/>
+                                        <stop offset="100%" stop-color="#ffffff"/>
+                                    </linearGradient>
+                                    <mask id="xx8EightMaskGift">
+                                        <rect x="0" y="0" width="300" height="120" fill="#ffffff"/>
+                                        <circle cx="232" cy="43" r="10.5" fill="#000000"/>
+                                        <path d="M232,63 L235.5,73.5 L246,77 L235.5,80.5 L232,91 L228.5,80.5 L218,77 L228.5,73.5 Z" fill="#000000"/>
+                                    </mask>
+                                </defs>
+                                <rect width="300" height="120" fill="url(#xx8BgGift)"/>
+                                <!-- Chữ XX đỏ tươi nối liền -->
+                                <text x="108" y="96" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="94" fill="#e11d48" letter-spacing="-10">XX</text>
+                                <!-- Số 8 đen đậm có ngôi sao 4 cánh bên trong vòng dưới -->
+                                <g mask="url(#xx8EightMaskGift)">
+                                    <circle cx="235" cy="43" r="26" fill="#f43f5e" opacity="0.35"/>
+                                    <circle cx="235" cy="77" r="29" fill="#f43f5e" opacity="0.35"/>
+                                    <circle cx="232" cy="43" r="25" fill="#09090b"/>
+                                    <circle cx="232" cy="77" r="28" fill="#09090b"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <span class="promo-text">Ưu đãi Quà Tặng<br>XX8</span>
+                    </a>
+
+                    <a href="https://kuwin-p.com?r=3GKJX1" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #e0f7fa;">
+                            <svg viewBox="0 0 280 110" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="kuwinBgGift" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#e0f7fa"/>
+                                        <stop offset="100%" stop-color="#f0fdfa"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="280" height="110" fill="url(#kuwinBgGift)"/>
+                                <path d="M18,28 L33,28 L33,54 L54,28 L72,28 L47,57 L74,94 L55,94 L37,68 L33,73 L33,94 L18,94 Z" fill="#1384b6"/>
+                                <path d="M78,28 L93,28 L93,68 C93,77 97,81 104,81 C111,81 115,77 115,68 L115,28 L130,28 L130,69 C130,86 120,95 104,95 C88,95 78,86 78,69 Z" fill="#f59e0b"/>
+                                <polygon points="136,28 151,28 159,72 169,28 182,28 192,72 200,28 215,28 200,94 185,94 175,52 165,94 150,94" fill="#1384b6"/>
+                                <circle cx="228" cy="14" r="9.5" fill="#f59e0b"/>
+                                <rect x="220" y="28" width="15" height="66" fill="#1384b6"/>
+                                <polygon points="242,28 256,28 273,67 273,28 286,28 286,94 273,94 255,54 255,94 242,94" fill="#1384b6" transform="scale(0.93, 1) translate(16, 0)"/>
+                            </svg>
+                        </div>
+                        <span class="promo-text">Ưu đãi Quà Tặng<br>Kuwin</span>
+                    </a>
+
+                    <a href="https://ad88vip7.com/?id=642030549" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #e0f7fa;">
+                            <svg viewBox="0 0 320 115" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="ad88BgGift" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#cffafe"/>
+                                        <stop offset="50%" stop-color="#f0fdfa"/>
+                                        <stop offset="100%" stop-color="#e0f2fe"/>
+                                    </linearGradient>
+                                    <linearGradient id="ad88GreenGift" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#15803d"/>
+                                        <stop offset="100%" stop-color="#065f46"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="320" height="115" fill="url(#ad88BgGift)"/>
+                                <!-- Chữ A cách điệu nghiêng -->
+                                <polygon points="62,20 86,20 96,95 75,95 67,38 34,95 12,95" fill="url(#ad88GreenGift)"/>
+                                <!-- Chữ D cách điệu tách nét ngang -->
+                                <path d="M104,20 L138,20 C166,20 182,36 178,58 C174,80 156,95 128,95 L98,95 L106,44 L125,44 L120,76 L130,76 C146,76 156,68 158,58 C160,46 151,38 136,38 L101,38 Z" fill="url(#ad88GreenGift)"/>
+                                <!-- Số 88 nghiêng đậm -->
+                                <text x="242" y="94" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-style="italic" font-size="94" fill="url(#ad88GreenGift)" letter-spacing="-4">88</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">Ưu đãi Quà Tặng<br>AD88</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             PHẦN 5: DANH SÁCH ƯU ĐÃI 30 NGÀY
+             ================================================================== -->
+        <section id="muc-uu-dai-thang">
+            <h2 class="section-heading">
+                <span>Ưu Đãi Theo Tháng</span>
+                <span class="section-badge">Ngày 01 - Ngày 30</span>
+            </h2>
+
+            <!-- BẢNG LỊCH CHỌN NHANH TỪ NGÀY 01 ĐẾN NGÀY 30 -->
+            <div class="month-calendar">
+                <div class="month-calendar-title">
+                    📅 Chọn nhanh ngày để xem ưu đãi:
+                </div>
+                <div id="month-calendar-grid" class="calendar-grid"></div>
+            </div>
+
+            <!-- ==================== NGÀY 01 ==================== -->
+            <div id="ngay-01" class="day-row">
+                <div class="day-label">Ngày 01</div>
+                <div class="items-list">
+                    <a href="http://gioithieu.008mm88.com/?referralCode=dze5518" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #b91c1c;">
+                            <svg viewBox="0 0 210 150" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="210" height="150" fill="#b91c1c"/>
+                                <text x="105" y="98" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="56" fill="#ffffff" letter-spacing="-2">MM88</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">mm88</span>
+                    </a>
+
+                    <a href="https://www.homef168.vip/?id=137643564" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #ffffff;">
+                            <svg viewBox="0 0 260 110" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="260" height="110" fill="#ffffff"/>
+                                <!-- Biểu tượng tia sét màu cam cách điệu chữ F bên trái -->
+                                <path d="M58,8 L14,56 L36,56 L22,98 L74,45 L51,45 Z" fill="#f97316"/>
+                                <path d="M36,41 L58,41 L54,48 L41,48 L39,53 L50,53 L47,59 L36,59 L31,72 L25,72 Z" fill="#ffffff"/>
+                                <!-- Chữ F168 màu cam đậm -->
+                                <text x="165" y="81" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="60" fill="#f97316" letter-spacing="-2">F168</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">f168</span>
+                    </a>
+
+                    <a href="https://u888288.xyz/Register?r=0R0Z83D" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #110f0e;">
+                            <svg viewBox="0 0 320 110" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="u888Diamond_01" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#ffffff"/>
+                                        <stop offset="35%" stop-color="#cbd5e1"/>
+                                        <stop offset="68%" stop-color="#f8fafc"/>
+                                        <stop offset="100%" stop-color="#94a3b8"/>
+                                    </linearGradient>
+                                    <linearGradient id="u888Orange_01" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#ff5722"/>
+                                        <stop offset="55%" stop-color="#f43f1a"/>
+                                        <stop offset="100%" stop-color="#dc2626"/>
+                                    </linearGradient>
+                                    <linearGradient id="u888GoldRim_01" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#fef08a"/>
+                                        <stop offset="50%" stop-color="#eab308"/>
+                                        <stop offset="100%" stop-color="#a16207"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="320" height="110" fill="#110f0e"/>
+                                <g transform="translate(18, 12)">
+                                    <path d="M4,4 L22,4 L22,56 C22,66 28,71 38,71 C48,71 54,66 54,56 L54,4 L72,4 L72,58 C72,77 58,88 38,88 C18,88 4,77 4,58 Z" fill="url(#u888GoldRim_01)" transform="translate(3, 4)"/>
+                                    <path d="M4,4 L22,4 L22,56 C22,66 28,71 38,71 C48,71 54,66 54,56 L54,4 L72,4 L72,58 C72,77 58,88 38,88 C18,88 4,77 4,58 Z" fill="url(#u888Diamond_01)" stroke="url(#u888GoldRim_01)" stroke-width="2"/>
+                                    <polygon points="4,4 16,28 4,56" fill="#ffffff" opacity="0.55"/>
+                                    <polygon points="22,4 16,28 22,56" fill="#64748b" opacity="0.35"/>
+                                    <polygon points="54,4 62,28 54,56" fill="#ffffff" opacity="0.45"/>
+                                    <polygon points="72,4 62,28 72,56" fill="#475569" opacity="0.35"/>
+                                    <polygon points="10,72 38,88 64,72 38,75" fill="#e2e8f0" opacity="0.7"/>
+                                </g>
+                                <text x="204" y="88" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="78" fill="url(#u888GoldRim_01)" stroke="#7c2d12" stroke-width="3" letter-spacing="-2" transform="translate(3, 4)">888</text>
+                                <text x="204" y="88" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="78" fill="url(#u888Orange_01)" stroke="url(#u888GoldRim_01)" stroke-width="2.2" paint-order="stroke" letter-spacing="-2">888</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">u888</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- ==================== NGÀY 02 ĐẾN NGÀY 30 ==================== -->
+            <div id="remaining-days"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 Chương Trình Ưu Đãi 30 Ngày. Nhấn vào hình ảnh hoặc nội dung bên dưới để nhận ưu đãi.
+    </footer>
+
+    <!-- CẤU HÌNH NHANH CHO NGÀY 02 ĐẾN NGÀY 30 -->
+    <script>
+        // Tạo nhanh lưới lịch từ Ngày 01 đến Ngày 30
+        const calendarGrid = document.getElementById('month-calendar-grid');
+        if (calendarGrid) {
+            let calendarHtml = '';
+            for (let d = 1; d <= 30; d++) {
+                const dDisplay = d < 10 ? `0${d}` : `${d}`;
+                calendarHtml += `<a href="#ngay-${dDisplay}" class="calendar-day-btn" title="Đi tới Ngày ${dDisplay}">${dDisplay}</a>`;
+            }
+            calendarGrid.innerHTML = calendarHtml;
+        }
+
+        const container = document.getElementById('remaining-days');
+        let htmlContent = '';
+
+        for (let day = 2; day <= 30; day++) {
+            let itemsHtml = '';
+            const dayDisplay = day < 10 ? `0${day}` : `${day}`;
+
+            // Điều kiện hiển thị từng nhà cái theo đúng ngày trong tháng
+            const isC168Day = (day === 3 || day === 13 || day === 23);
+            const isHi88Day = (day === 3 || day === 13 || day === 23);
+            const is23WinDay = (day === 3 || day === 13 || day === 23);
+            const isB33Day = (day === 3 || day === 13 || day === 23);
+            const isLLwinDay = (day === 4 || day === 14 || day === 24);
+            const isGG88Day = (day === 5 || day === 15 || day === 25);
+            const isMB66Day = (day === 5 || day === 15 || day === 25);
+            const isTG88Day = (day === 5 || day === 15 || day === 25);
+            const isF8BETDay = (day === 5 || day === 15 || day === 25);
+            const isAD88Day = (day === 5 || day === 15 || day === 25);
+            const isXX88Day = (day === 6 || day === 16 || day === 26);
+            const isKuwinDay = (day === 6 || day === 16 || day === 26);
+            const is789FDay = (day === 6 || day === 16 || day === 26);
+            const is789BetDay = (day === 6 || day === 16 || day === 26);
+            const isNew88Day = (day === 6 || day === 16 || day === 26);
+            const isRR88Day = (day === 7 || day === 17 || day === 27);
+            const isSHBETDay = (day === 7 || day === 17 || day === 27);
+            const isCM88Day = (day === 7 || day === 17 || day === 27);
+            const isV79Day = (day === 7 || day === 17 || day === 27);
+            const isQQ88Day = (day === 8 || day === 18 || day === 28);
+            const isKing88Day = (day === 8 || day === 18 || day === 28);
+            const isTT88Day = (day === 8 || day === 18 || day === 28);
+            const isXX8Day = (day === 8 || day === 18 || day === 28);
+            const isS8Day = (day === 8 || day === 18 || day === 28);
+            const isOK9Day = (day === 9 || day === 19 || day === 29);
+            const isOKKingDay = (day === 9 || day === 23);
+            const is789WinDay = (day === 9 || day === 19 || day === 29);
+            const is8KBetDay = (day === 9 || day === 23);
+            const isE39Day = (day === 9 || day === 19 || day === 29);
+            const isNN88Day = (day === 10 || day === 20 || day === 30);
+            const isVVVwinDay = (day === 10 || day === 28);
+            const isU888Day = (day === 10 || day === 20 || day === 30);
+            const isMM88Day = (day === 11 || day === 21);
+            const isF168Day = (day === 11 || day === 21);
+            const is32WinDay = (day === 11 || day === 28);
+            const isJun88Day = (day === 2 || day === 12 || day === 22);
+            const isFly88Day = (day === 2 || day === 12 || day === 22);
+            const is99OKDay = (day === 12 || day === 27);
+            const isGood88Day = (day === 12 || day === 28);
+            const isAO88Day = (day === 8 || day === 22);
+            const is79KingDay = (day === 15 || day === 29);
+
+            // Hàm tạo thẻ ưu đãi 99OK dùng chung cho ngày 12 và ngày 27
+            const render99OKItem = () => `
+                <a href="https://99ok3.com" target="_blank" rel="noopener noreferrer" class="promo-item">
+                    <div class="promo-thumb" style="background: #1ea1e6;">
+                        <svg viewBox="0 0 180 150" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="gold99OK_${day}" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#fef08a"/>
+                                    <stop offset="45%" stop-color="#facc15"/>
+                                    <stop offset="100%" stop-color="#eab308"/>
+                                </linearGradient>
+                                <mask id="nineSpadeMask_${day}">
+                                    <rect x="0" y="0" width="180" height="150" fill="#ffffff"/>
+                                    <path d="M44,24 C34,36 27,42 27,49 C27,54 32,57 37,57 C40,57 42,55 44,53 C46,55 48,57 51,57 C56,57 61,54 61,49 C61,42 54,36 44,24 Z M42,55 L46,55 L48,64 L40,64 Z" fill="#000000"/>
+                                </mask>
+                                <mask id="nineHeartMask_${day}">
+                                    <rect x="0" y="0" width="180" height="150" fill="#ffffff"/>
+                                    <path d="M126,31 C120,25 110,27 110,36 C110,45 126,56 126,56 C126,56 142,45 142,36 C142,27 132,25 126,31 Z" fill="#000000"/>
+                                </mask>
+                                <mask id="oClubMask_${day}">
+                                    <rect x="0" y="0" width="180" height="150" fill="#ffffff"/>
+                                    <circle cx="44" cy="96" r="7" fill="#000000"/>
+                                    <circle cx="36" cy="106" r="7" fill="#000000"/>
+                                    <circle cx="52" cy="106" r="7" fill="#000000"/>
+                                    <polygon points="41,106 47,106 49,119 39,119" fill="#000000"/>
+                                </mask>
+                            </defs>
+                            <rect width="180" height="150" fill="#1ea1e6"/>
+
+                            <g mask="url(#nineSpadeMask_${day})">
+                                <path d="M22,22 C22,16 26,12 32,12 L56,12 C62,12 66,16 66,22 L66,68 C66,74 62,78 56,78 L22,78 L22,68 L54,68 L54,54 L32,54 C26,54 22,50 22,44 Z" fill="#b91c1c" transform="translate(0, 4)"/>
+                                <path d="M22,22 C22,16 26,12 32,12 L56,12 C62,12 66,16 66,22 L66,68 C66,74 62,78 56,78 L22,78 L22,68 L54,68 L54,54 L32,54 C26,54 22,50 22,44 Z" fill="url(#gold99OK_${day})"/>
+                            </g>
+
+                            <g mask="url(#nineHeartMask_${day})">
+                                <path d="M104,22 C104,16 108,12 114,12 L138,12 C144,12 148,16 148,22 L148,68 C148,74 144,78 138,78 L104,78 L104,68 L136,68 L136,54 L114,54 C108,54 104,50 104,44 Z" fill="#b91c1c" transform="translate(0, 4)"/>
+                                <path d="M104,22 C104,16 108,12 114,12 L138,12 C144,12 148,16 148,22 L148,68 C148,74 144,78 138,78 L104,78 L104,68 L136,68 L136,54 L114,54 C108,54 104,50 104,44 Z" fill="url(#gold99OK_${day})"/>
+                            </g>
+
+                            <g mask="url(#oClubMask_${day})">
+                                <rect x="20" y="84" width="48" height="54" rx="14" fill="#b91c1c" transform="translate(0, 4)"/>
+                                <rect x="20" y="84" width="48" height="54" rx="14" fill="url(#gold99OK_${day})"/>
+                            </g>
+
+                            <g transform="translate(0, 4)">
+                                <path d="M104,84 L117,84 L117,108 L138,84 L152,84 L129,109 L153,138 L137,138 L119,116 L117,119 L117,138 L104,138 Z" fill="#b91c1c"/>
+                            </g>
+                            <path d="M104,84 L117,84 L117,108 L138,84 L152,84 L129,109 L153,138 L137,138 L119,116 L117,119 L117,138 L104,138 Z" fill="url(#gold99OK_${day})"/>
+                        </svg>
+                    </div>
+                    <span class="promo-text">99ok</span>
+                </a>
+            `;
+
+            // Hàm tạo thẻ ưu đãi OKKING dùng chung cho ngày 09 và ngày 23
+            const renderOKKingItem = () => `
+                <a href="https://www.okking.cooking" target="_blank" rel="noopener noreferrer" class="promo-item">
+                    <div class="promo-thumb" style="background: #5b0505;">
+                        <svg viewBox="0 0 220 130" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="okkingGold_${day}" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#fef08a"/>
+                                    <stop offset="50%" stop-color="#facc15"/>
+                                    <stop offset="100%" stop-color="#ca8a04"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="220" height="130" fill="#5b0505"/>
+                            <path d="M94,28 L89,14 L100,20 L110,10 L120,20 L131,14 L126,28 Z" fill="url(#okkingGold_${day})"/>
+                            <path d="M74,78 C66,78 62,70 66,62 C63,56 67,48 73,47 L75,38 L82,42 L85,68 L92,68 L92,78 Z" fill="url(#okkingGold_${day})" opacity="0.92"/>
+                            <path d="M146,78 C154,78 158,70 154,62 C157,56 153,48 147,47 L145,38 L138,42 L135,68 L128,68 L128,78 Z" fill="url(#okkingGold_${day})" opacity="0.92"/>
+                            <circle cx="110" cy="56" r="24" fill="#5b0505" stroke="url(#okkingGold_${day})" stroke-width="3.5"/>
+                            <text x="110" y="64" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="25" fill="url(#okkingGold_${day})" letter-spacing="-1">OK</text>
+                            <path d="M54,86 Q82,78 110,85 Q138,78 166,86" fill="none" stroke="url(#okkingGold_${day})" stroke-width="2.5" stroke-linecap="round"/>
+                            <text x="110" y="112" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="23" fill="url(#okkingGold_${day})" letter-spacing="0.5">OKKING.COM</text>
+                        </svg>
+                    </div>
+                    <span class="promo-text">okking</span>
+                </a>
+            `;
+
+            // Hàm tạo thẻ ưu đãi VVVwin dùng chung cho ngày 10 và ngày 28
+            const renderVVVwinItem = () => `
+                <a href="https://vvvwin146.com?r=ZWW4KW" target="_blank" rel="noopener noreferrer" class="promo-item">
+                    <div class="promo-thumb" style="background: #b30000;">
+                        <svg viewBox="0 0 320 110" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="vvvGold_${day}" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#fef08a"/>
+                                    <stop offset="55%" stop-color="#facc15"/>
+                                    <stop offset="100%" stop-color="#eab308"/>
+                                </linearGradient>
+                                <linearGradient id="coinGold_${day}" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#fef9c3"/>
+                                    <stop offset="50%" stop-color="#facc15"/>
+                                    <stop offset="100%" stop-color="#d97706"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="320" height="110" fill="#b30000"/>
+                            <text x="86" y="84" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="78" fill="url(#vvvGold_${day})" letter-spacing="-4">VVV</text>
+                            <text x="196" y="84" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="800" font-size="62" fill="#ffffff" letter-spacing="-2">win</text>
+                            <ellipse cx="215" cy="24" rx="11" ry="15" transform="rotate(-18 215 24)" fill="url(#coinGold_${day})" stroke="#fef08a" stroke-width="1.5"/>
+                            <line x1="212" y1="16" x2="218" y2="32" stroke="#b45309" stroke-width="1.8" stroke-linecap="round"/>
+                            <circle cx="242" cy="82" r="2.5" fill="#ffffff"/>
+                            <rect x="247" y="46" width="54" height="38" rx="9" fill="#ffffff"/>
+                            <rect x="250" y="49" width="15" height="32" rx="4" fill="#c81010"/>
+                            <rect x="267" y="49" width="15" height="32" rx="4" fill="#c81010"/>
+                            <rect x="284" y="49" width="15" height="32" rx="4" fill="#c81010"/>
+                            <text x="257.5" y="71" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="700" font-size="18" fill="#ffffff">c</text>
+                            <text x="274.5" y="71" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="700" font-size="18" fill="#ffffff">o</text>
+                            <text x="291.5" y="71" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="700" font-size="18" fill="#ffffff">m</text>
+                            <path d="M301,56 L306,56 L306,77 L301,77" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+                            <line x1="306" y1="66" x2="313" y2="42" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+                            <circle cx="313" cy="40" r="4.5" fill="#ffffff"/>
+                        </svg>
+                    </div>
+                    <span class="promo-text">vvvwin</span>
+                </a>
+            `;
+
+            // Hàm tạo thẻ ưu đãi 32win dùng chung cho ngày 11 và ngày 28
+            const render32WinItem = () => `
+                <a href="https://32win-f.com?r=XX54X0" target="_blank" rel="noopener noreferrer" class="promo-item">
+                    <div class="promo-thumb" style="background: #22a845;">
+                        <svg viewBox="0 0 320 110" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="win32GreenBg_${day}" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#38b856"/>
+                                    <stop offset="55%" stop-color="#22a845"/>
+                                    <stop offset="100%" stop-color="#178a35"/>
+                                </linearGradient>
+                                <linearGradient id="win32CrownGold_${day}" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#fef08a"/>
+                                    <stop offset="55%" stop-color="#facc15"/>
+                                    <stop offset="100%" stop-color="#eab308"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="320" height="110" fill="url(#win32GreenBg_${day})"/>
+                            <circle cx="52" cy="18" r="3" fill="#ffffff" opacity="0.22"/>
+                            <circle cx="275" cy="22" r="4" fill="#ffffff" opacity="0.2"/>
+                            <text x="86" y="88" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="78" fill="#facc15" letter-spacing="-3">32</text>
+                            <text x="206" y="88" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="800" font-size="68" fill="#ffffff" letter-spacing="-2">win</text>
+                            <path d="M225,33 L218,16 L228,23 L235,12 L242,23 L252,16 L245,33 Z" fill="url(#win32CrownGold_${day})"/>
+                            <circle cx="218" cy="14" r="2.5" fill="#fef08a"/>
+                            <circle cx="235" cy="10" r="3" fill="#fef08a"/>
+                            <circle cx="252" cy="14" r="2.5" fill="#fef08a"/>
+                        </svg>
+                    </div>
+                    <span class="promo-text">32win</span>
+                </a>
+            `;
+
+            // Hàm tạo thẻ ưu đãi TT88 dùng chung cho ngày 08, ngày 18 và ngày 28
+            const renderTT88Item = () => `
+                <a href="https://4tt88.vip?r=5W57K1" target="_blank" rel="noopener noreferrer" class="promo-item">
+                    <div class="promo-thumb" style="background: #0284c7;">
+                        <svg viewBox="0 0 320 110" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="tt88Sky_${day}" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#0369a1"/>
+                                    <stop offset="55%" stop-color="#0ea5e9"/>
+                                    <stop offset="100%" stop-color="#1d4ed8"/>
+                                </linearGradient>
+                                <linearGradient id="tt88Gold_${day}" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#fef08a"/>
+                                    <stop offset="45%" stop-color="#facc15"/>
+                                    <stop offset="100%" stop-color="#ea580c"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="320" height="110" fill="url(#tt88Sky_${day})"/>
+                            <circle cx="45" cy="18" r="2.5" fill="#ffffff" opacity="0.65"/>
+                            <circle cx="155" cy="14" r="3" fill="#ffffff" opacity="0.5"/>
+                            <circle cx="285" cy="20" r="2.5" fill="#ffffff" opacity="0.6"/>
+                            <path d="M0,78 Q65,58 135,72 T265,64 L320,70 L320,110 L0,110 Z" fill="#1e3a8a" opacity="0.7"/>
+                            <path d="M0,92 Q85,78 175,90 T320,86 L320,110 L0,110 Z" fill="#93c5fd" opacity="0.45"/>
+                            <text x="98" y="88" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="84" fill="url(#tt88Gold_${day})" stroke="#991b1b" stroke-width="4" paint-order="stroke" letter-spacing="-3">TT</text>
+                            <text x="224" y="88" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="84" fill="url(#tt88Gold_${day})" stroke="#991b1b" stroke-width="4" paint-order="stroke" letter-spacing="-2">88</text>
+                        </svg>
+                    </div>
+                    <span class="promo-text">tt88</span>
+                </a>
+            `;
+
+            // Hàm tạo thẻ ưu đãi TG88 dùng chung cho ngày 05, ngày 15 và ngày 25
+            const renderTG88Item = () => `
+                <a href="https://6666tg88.com?p=2202607091172057" target="_blank" rel="noopener noreferrer" class="promo-item">
+                    <div class="promo-thumb" style="background: #fce7f3;">
+                        <svg viewBox="0 0 280 110" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="tg88Bg_${day}" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#fff1f2"/>
+                                    <stop offset="55%" stop-color="#fce7f3"/>
+                                    <stop offset="100%" stop-color="#fef3c7"/>
+                                </linearGradient>
+                                <mask id="eightLeftMask_${day}">
+                                    <rect x="0" y="0" width="280" height="110" fill="#ffffff"/>
+                                    <path d="M168,36 C164,31 157,33 157,39 C157,45 168,52 168,52 C168,52 179,45 179,39 C179,33 172,31 168,36 Z" fill="#000000"/>
+                                    <circle cx="168" cy="67" r="5" fill="#000000"/>
+                                    <circle cx="162" cy="74" r="5" fill="#000000"/>
+                                    <circle cx="174" cy="74" r="5" fill="#000000"/>
+                                    <polygon points="166,74 170,74 171,83 165,83" fill="#000000"/>
+                                </mask>
+                                <mask id="eightRightMask_${day}">
+                                    <rect x="0" y="0" width="280" height="110" fill="#ffffff"/>
+                                    <polygon points="228,32 238,42 228,52 218,42" fill="#000000"/>
+                                    <path d="M228,64 C221,72 216,76 216,81 C216,85 219,87 223,87 C225,87 227,86 228,84 C229,86 231,87 233,87 C237,87 240,85 240,81 C240,76 235,72 228,64 Z M226,86 L230,86 L231,92 L225,92 Z" fill="#000000"/>
+                                </mask>
+                            </defs>
+                            <rect width="280" height="110" fill="url(#tg88Bg_${day})"/>
+                            <text x="86" y="88" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="76" fill="#dc2626" letter-spacing="-3">TG</text>
+                            <g mask="url(#eightLeftMask_${day})">
+                                <circle cx="168" cy="41" r="19" fill="none" stroke="#dc2626" stroke-width="10"/>
+                                <circle cx="168" cy="74" r="21" fill="none" stroke="#dc2626" stroke-width="10"/>
+                            </g>
+                            <g mask="url(#eightRightMask_${day})">
+                                <circle cx="228" cy="41" r="19" fill="none" stroke="#dc2626" stroke-width="10"/>
+                                <circle cx="228" cy="74" r="21" fill="none" stroke="#dc2626" stroke-width="10"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <span class="promo-text">tg88</span>
+                </a>
+            `;
+
+            // Hàm tạo thẻ ưu đãi F8BET dùng chung cho ngày 05, ngày 15 và ngày 25
+            const renderF8BETItem = () => `
+                <a href="https://d2ff882.top?r=1DLPX3" target="_blank" rel="noopener noreferrer" class="promo-item">
+                    <div class="promo-thumb" style="background: #e0f2fe;">
+                        <svg viewBox="0 0 300 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="f8betSnow_${day}" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#bae6fd"/>
+                                    <stop offset="65%" stop-color="#e0f2fe"/>
+                                    <stop offset="100%" stop-color="#f0f9ff"/>
+                                </linearGradient>
+                                <linearGradient id="f8Silver_${day}" x1="0" y1="0" x2="1" y2="0">
+                                    <stop offset="0%" stop-color="#e2e8f0"/>
+                                    <stop offset="50%" stop-color="#ffffff"/>
+                                    <stop offset="100%" stop-color="#94a3b8"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="300" height="120" fill="url(#f8betSnow_${day})"/>
+                            <circle cx="105" cy="18" r="3" fill="#ffffff" opacity="0.9"/>
+                            <circle cx="268" cy="24" r="2.5" fill="#ffffff" opacity="0.8"/>
+                            <circle cx="142" cy="96" r="2.5" fill="#ffffff" opacity="0.85"/>
+                            <polygon points="48,10 86,28 96,70 70,104 26,104 4,70 14,28" fill="#0044cc"/>
+                            <path d="M22,36 C24,26 34,24 82,24 L79,32 L38,32 L34,46 L60,46 L57,54 L31,54 L22,86 L12,86 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M24,25 C28,22 36,21 82,21 L80,27 L34,27 Z" fill="url(#f8Silver_${day})" stroke="#0f172a" stroke-width="1.5"/>
+                            <path d="M54,36 C68,36 76,42 74,50 C72,56 66,58 60,59 C68,61 72,67 70,75 C67,84 56,88 44,88 C34,88 28,83 30,75 C32,68 38,63 46,60 C40,57 38,52 40,46 C42,39 48,36 54,36 Z M51,43 C48,43 46,45 45,48 C45,51 47,53 51,53 C55,53 58,51 59,48 C59,45 56,43 51,43 Z M47,65 C42,65 39,68 38,73 C37,78 40,81 46,81 C52,81 56,78 58,73 C59,68 55,65 47,65 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+                            <text x="192" y="76" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-style="italic" font-size="48" fill="#0044cc" letter-spacing="-1.5">F8BET</text>
+                        </svg>
+                    </div>
+                    <span class="promo-text">f8bet</span>
+                </a>
+            `;
+
+            // Hàm tạo thẻ ưu đãi 23win dùng chung cho ngày 03, ngày 13 và ngày 23
+            const render23WinItem = () => `
+                <a href="https://m.23vip.vip?r=74P99J" target="_blank" rel="noopener noreferrer" class="promo-item">
+                    <div class="promo-thumb" style="background: #050505;">
+                        <svg viewBox="0 0 320 110" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="320" height="110" fill="#050505"/>
+                            <circle cx="144" cy="40" r="3" fill="#ffffff" opacity="0.75"/>
+                            <circle cx="204" cy="30" r="4" fill="#ffffff" opacity="0.8"/>
+                            <circle cx="264" cy="21" r="3" fill="#ffffff" opacity="0.7"/>
+                            <circle cx="88" cy="94" r="4.5" fill="#ffffff" opacity="0.75"/>
+                            <text x="98" y="88" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-style="italic" font-size="82" fill="#f97316" letter-spacing="-3">23</text>
+                            <text x="224" y="88" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="800" font-style="italic" font-size="72" fill="#ffffff" letter-spacing="-2">win</text>
+                            <circle cx="245" cy="25" r="9.5" fill="#f97316"/>
+                        </svg>
+                    </div>
+                    <span class="promo-text">23win</span>
+                </a>
+            `;
+
+            // Hàm tạo thẻ ưu đãi 789win dùng chung cho ngày 09, ngày 19 và ngày 29
+            const render789WinItem = () => `
+                <a href="https://789win-k.com?r=KZ6ZKV" target="_blank" rel="noopener noreferrer" class="promo-item">
+                    <div class="promo-thumb" style="background: #141206;">
+                        <svg viewBox="0 0 320 110" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="bg789Win_${day}" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#110f05"/>
+                                    <stop offset="65%" stop-color="#1b1808"/>
+                                    <stop offset="100%" stop-color="#362f0b"/>
+                                </linearGradient>
+                                <linearGradient id="gold789Win_${day}" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#fef08a"/>
+                                    <stop offset="50%" stop-color="#facc15"/>
+                                    <stop offset="100%" stop-color="#d97706"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="320" height="110" fill="url(#bg789Win_${day})"/>
+                            <text x="96" y="88" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="82" fill="url(#gold789Win_${day})" letter-spacing="-3">789</text>
+                            <text x="224" y="88" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="800" font-style="italic" font-size="72" fill="url(#gold789Win_${day})" letter-spacing="-2">win</text>
+                            <circle cx="245" cy="25" r="9.5" fill="url(#gold789Win_${day})"/>
+                        </svg>
+                    </div>
+                    <span class="promo-text">789win</span>
+                </a>
+            `;
+
+            // Hàm tạo thẻ ưu đãi 8Kbet dùng chung cho ngày 09 và ngày 23
+            const render8KBetItem = () => `
+                <a href="https://8k0341q.top?r=0MOW16" target="_blank" rel="noopener noreferrer" class="promo-item">
+                    <div class="promo-thumb" style="background: #780000;">
+                        <svg viewBox="0 0 320 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="bg8KBet_${day}" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#8a0000"/>
+                                    <stop offset="55%" stop-color="#6e0000"/>
+                                    <stop offset="100%" stop-color="#4c0000"/>
+                                </linearGradient>
+                                <linearGradient id="gold8KBet_${day}" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#fef08a"/>
+                                    <stop offset="50%" stop-color="#facc15"/>
+                                    <stop offset="100%" stop-color="#eab308"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="320" height="120" fill="url(#bg8KBet_${day})"/>
+                            <rect x="2" y="2" width="316" height="116" fill="none" stroke="url(#gold8KBet_${day})" stroke-width="1.5" opacity="0.55"/>
+                            <text x="64" y="82" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-style="italic" font-size="74" fill="#ffffff" letter-spacing="-3">8</text>
+                            <g transform="translate(88, 12)">
+                                <path d="M18,22 L15,8 L23,14 L28,5 L33,14 L41,8 L38,22 Z" fill="url(#gold8KBet_${day})"/>
+                                <path d="M14,22 L42,22 L28,44 L54,22 L70,22 L38,50 L64,74 L44,74 L24,54 L20,58 L17,74 L4,74 L12,32 L4,32 L7,22 Z" fill="url(#gold8KBet_${day})"/>
+                            </g>
+                            <text x="218" y="82" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-style="italic" font-size="68" fill="#ffffff" letter-spacing="-2">bet</text>
+                            <text x="160" y="106" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="800" font-size="14.5" fill="#f59e0b" letter-spacing="0.4">THIÊN ĐƯỜNG GIẢI TRÍ CỦA BẠN</text>
+                        </svg>
+                    </div>
+                    <span class="promo-text">8kbet</span>
+                </a>
+            `;
+
+            // Hàm tạo thẻ ưu đãi Good88 dùng chung cho ngày 12 và ngày 28
+            const renderGood88Item = () => `
+                <a href="https://good8815.cc?r=1748WG" target="_blank" rel="noopener noreferrer" class="promo-item">
+                    <div class="promo-thumb" style="background: #fffbeb;">
+                        <svg viewBox="0 0 320 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="good88Bg_${day}" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#fef3c7"/>
+                                    <stop offset="55%" stop-color="#fffbeb"/>
+                                    <stop offset="100%" stop-color="#ffffff"/>
+                                </linearGradient>
+                                <linearGradient id="good88Gold_${day}" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#fef08a"/>
+                                    <stop offset="50%" stop-color="#facc15"/>
+                                    <stop offset="100%" stop-color="#f59e0b"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="320" height="120" fill="url(#good88Bg_${day})"/>
+                            <path d="M26,34 L18,12 L33,22 L42,8 L50,23 L63,16 L54,36 Z" fill="#fef08a" stroke="#3f6212" stroke-width="2.5" stroke-linejoin="round"/>
+                            <text x="164" y="88" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-style="italic" font-size="74" fill="#14532d" letter-spacing="-3" transform="translate(3, 4)">Good88</text>
+                            <text x="164" y="88" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-style="italic" font-size="74" fill="url(#good88Gold_${day})" stroke="#3f6212" stroke-width="3" paint-order="stroke" letter-spacing="-3">Good88</text>
+                        </svg>
+                    </div>
+                    <span class="promo-text">good88</span>
+                </a>
+            `;
+
+            // Hàm tạo thẻ ưu đãi U888 dùng chung cho ngày 10, ngày 20 và ngày 30
+            const renderU888Item = () => `
+                <a href="https://u888288.xyz/Register?r=0R0Z83D" target="_blank" rel="noopener noreferrer" class="promo-item">
+                    <div class="promo-thumb" style="background: #110f0e;">
+                        <svg viewBox="0 0 320 110" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="u888Diamond_${day}" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="35%" stop-color="#cbd5e1"/>
+                                    <stop offset="68%" stop-color="#f8fafc"/>
+                                    <stop offset="100%" stop-color="#94a3b8"/>
+                                </linearGradient>
+                                <linearGradient id="u888Orange_${day}" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#ff5722"/>
+                                    <stop offset="55%" stop-color="#f43f1a"/>
+                                    <stop offset="100%" stop-color="#dc2626"/>
+                                </linearGradient>
+                                <linearGradient id="u888GoldRim_${day}" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#fef08a"/>
+                                    <stop offset="50%" stop-color="#eab308"/>
+                                    <stop offset="100%" stop-color="#a16207"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="320" height="110" fill="#110f0e"/>
+                            <g transform="translate(18, 12)">
+                                <path d="M4,4 L22,4 L22,56 C22,66 28,71 38,71 C48,71 54,66 54,56 L54,4 L72,4 L72,58 C72,77 58,88 38,88 C18,88 4,77 4,58 Z" fill="url(#u888GoldRim_${day})" transform="translate(3, 4)"/>
+                                <path d="M4,4 L22,4 L22,56 C22,66 28,71 38,71 C48,71 54,66 54,56 L54,4 L72,4 L72,58 C72,77 58,88 38,88 C18,88 4,77 4,58 Z" fill="url(#u888Diamond_${day})" stroke="url(#u888GoldRim_${day})" stroke-width="2"/>
+                                <polygon points="4,4 16,28 4,56" fill="#ffffff" opacity="0.55"/>
+                                <polygon points="22,4 16,28 22,56" fill="#64748b" opacity="0.35"/>
+                                <polygon points="54,4 62,28 54,56" fill="#ffffff" opacity="0.45"/>
+                                <polygon points="72,4 62,28 72,56" fill="#475569" opacity="0.35"/>
+                                <polygon points="10,72 38,88 64,72 38,75" fill="#e2e8f0" opacity="0.7"/>
+                            </g>
+                            <text x="204" y="88" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="78" fill="url(#u888GoldRim_${day})" stroke="#7c2d12" stroke-width="3" letter-spacing="-2" transform="translate(3, 4)">888</text>
+                            <text x="204" y="88" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="78" fill="url(#u888Orange_${day})" stroke="url(#u888GoldRim_${day})" stroke-width="2.2" paint-order="stroke" letter-spacing="-2">888</text>
+                        </svg>
+                    </div>
+                    <span class="promo-text">u888</span>
+                </a>
+            `;
+
+            // Kiểm tra độc lập từng thương hiệu để không bỏ sót bất kỳ ngày trùng nhau nào
+            if (isC168Day) {
+                itemsHtml += `
+                    <a href="https://c16893.co/?id=166696947" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #fdf2f8;">
+                            <svg viewBox="0 0 260 110" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="c168Bg_${day}" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#f8fafc"/>
+                                        <stop offset="55%" stop-color="#fdf2f8"/>
+                                        <stop offset="100%" stop-color="#fce7f3"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="260" height="110" fill="url(#c168Bg_${day})"/>
+                                <g fill="#0750d8">
+                                    <rect x="46" y="14" width="24" height="24" rx="2" transform="rotate(45 58 26)"/>
+                                    <rect x="20" y="42" width="24" height="24" rx="2" transform="rotate(45 32 54)"/>
+                                    <rect x="46" y="70" width="24" height="24" rx="2" transform="rotate(45 58 82)"/>
+                                </g>
+                                <text x="166" y="79" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="56" fill="#0750d8" letter-spacing="-2.5">C168</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">c168</span>
+                    </a>
+                `;
+            }
+
+            if (isHi88Day) {
+                itemsHtml += `
+                    <a href="https://1hihitamtam.com/Register?r=WM4XV4" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #f0f9ff;">
+                            <svg viewBox="0 0 260 110" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="hi88Bg_${day}" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#f8fafc"/>
+                                        <stop offset="100%" stop-color="#e0f2fe"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="260" height="110" fill="url(#hi88Bg_${day})"/>
+                                <g fill="#1998d5" transform="translate(14, 10)">
+                                    <path d="M18,5 C13,6 11,11 13,17 L24,49 L34,46 L25,13 C23,7 21,4 18,5 Z"/>
+                                    <path d="M44,3 C40,3 38,6 37,12 L33,47 L43,48 L49,14 C50,8 48,3 44,3 Z"/>
+                                    <rect x="6" y="42" width="15" height="10" rx="5" transform="rotate(-15 13 47)"/>
+                                    <rect x="4" y="52" width="16" height="10" rx="5" transform="rotate(-10 12 57)"/>
+                                    <path d="M21,45 C29,43 44,44 47,54 C49,61 45,67 35,66 L23,64 C19,63 18,47 21,45 Z" stroke="#f0f9ff" stroke-width="1.5"/>
+                                    <path d="M11,62 C11,76 17,86 30,86 C42,86 48,77 48,63 C44,68 35,69 25,67 C18,65 14,64 11,62 Z"/>
+                                </g>
+                                <text x="166" y="84" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-style="italic" font-size="64" fill="#1998d5" letter-spacing="-2.5">Hi88</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">hi88</span>
+                    </a>
+                `;
+            }
+
+            if (is23WinDay) {
+                itemsHtml += render23WinItem();
+            }
+
+            if (isB33Day) {
+                itemsHtml += `
+                    <a href="https://ssb33.com/?id=469027642" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #fef08a;">
+                            <svg viewBox="0 0 320 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="b33Bg_${day}" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#fef08a"/>
+                                        <stop offset="78%" stop-color="#fef9c3"/>
+                                        <stop offset="100%" stop-color="#ffffff"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="320" height="120" fill="url(#b33Bg_${day})"/>
+                                <circle cx="80" cy="20" r="3" fill="#ffffff" opacity="0.75"/>
+                                <circle cx="265" cy="36" r="4" fill="#ffffff" opacity="0.7"/>
+                                <path d="M0,104 Q90,94 185,106 T320,100 L320,120 L0,120 Z" fill="#ffffff" opacity="0.85"/>
+                                <g fill="#15803d" transform="translate(12, 12)">
+                                    <path d="M56,2 L12,26 C4,31 2,38 2,48 L2,64 C2,72 6,78 13,81 L13,60 C13,54 16,50 22,47 L56,28 C61,25 63,20 63,13 L63,5 C63,1 59,0 56,2 Z"/>
+                                    <path d="M18,96 L62,72 C70,67 72,60 72,50 L72,34 C72,26 68,20 61,17 L61,38 C61,44 58,48 52,51 L18,70 C13,73 11,78 11,85 L11,93 C11,97 15,98 18,96 Z"/>
+                                </g>
+                                <text x="200" y="92" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="84" fill="#15803d" letter-spacing="-2">B33</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">b33</span>
+                    </a>
+                `;
+            }
+
+            if (isLLwinDay) {
+                itemsHtml += `
+                    <a href="https://13llwin.com/?id=194716737" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #f0f9ff;">
+                            <svg viewBox="0 0 210 150" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="llwinDayBg_${day}" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#e0f2fe"/>
+                                        <stop offset="50%" stop-color="#ffffff"/>
+                                        <stop offset="100%" stop-color="#dbeafe"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="210" height="150" fill="url(#llwinDayBg_${day})"/>
+                                <text x="105" y="96" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-style="italic" font-size="56" fill="#1d63ed" letter-spacing="-2">LLwin</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">llwin</span>
+                    </a>
+                `;
+            }
+
+            if (isGG88Day) {
+                itemsHtml += `
+                    <a href="https://gg8844.com/?id=485400741" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #f8fafc;">
+                            <svg viewBox="0 0 210 150" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="210" height="150" fill="#f8fafc"/>
+                                <text x="105" y="98" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="56" fill="#14b8a6" letter-spacing="-2">GG88</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">gg88</span>
+                    </a>
+                `;
+            }
+
+            if (isMB66Day) {
+                itemsHtml += `
+                    <a href="https://bm55zq.cc?r=570O66J" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #ffffff;">
+                            <svg viewBox="0 0 260 110" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="260" height="110" fill="#ffffff"/>
+                                <text x="130" y="82" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="68" fill="#ff0000" letter-spacing="-2">MB66</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">mb66</span>
+                    </a>
+                `;
+            }
+
+            if (isTG88Day) {
+                itemsHtml += renderTG88Item();
+            }
+
+            if (isF8BETDay) {
+                itemsHtml += renderF8BETItem();
+            }
+
+            if (isAD88Day) {
+                itemsHtml += `
+                    <a href="https://ad88vip7.com/?id=642030549" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #e0f7fa;">
+                            <svg viewBox="0 0 320 115" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="ad88Bg_${day}" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#cffafe"/>
+                                        <stop offset="50%" stop-color="#f0fdfa"/>
+                                        <stop offset="100%" stop-color="#e0f2fe"/>
+                                    </linearGradient>
+                                    <linearGradient id="ad88Green_${day}" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#15803d"/>
+                                        <stop offset="100%" stop-color="#065f46"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="320" height="115" fill="url(#ad88Bg_${day})"/>
+                                <polygon points="62,20 86,20 96,95 75,95 67,38 34,95 12,95" fill="url(#ad88Green_${day})"/>
+                                <path d="M104,20 L138,20 C166,20 182,36 178,58 C174,80 156,95 128,95 L98,95 L106,44 L125,44 L120,76 L130,76 C146,76 156,68 158,58 C160,46 151,38 136,38 L101,38 Z" fill="url(#ad88Green_${day})"/>
+                                <text x="242" y="94" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-style="italic" font-size="94" fill="url(#ad88Green_${day})" letter-spacing="-4">88</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">ad88</span>
+                    </a>
+                `;
+            }
+
+            if (isXX88Day) {
+                itemsHtml += `
+                    <a href="http://gioithieu.xx88.fun/?referralCode=rro1570" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #bae6fd;">
+                            <svg viewBox="0 0 210 150" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="skyGrad_${day}" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#7dd3fc"/>
+                                        <stop offset="100%" stop-color="#e0f2fe"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="210" height="150" fill="url(#skyGrad_${day})"/>
+                                <circle cx="30" cy="25" r="2.5" fill="#ffffff" opacity="0.85"/>
+                                <circle cx="95" cy="18" r="2" fill="#ffffff" opacity="0.75"/>
+                                <circle cx="175" cy="28" r="3" fill="#ffffff" opacity="0.9"/>
+                                <path d="M125 150 L142 108 L156 116 L172 95 L188 150 Z" fill="#dc2626"/>
+                                <polygon points="182,150 198,85 210,150" fill="#15803d"/>
+                                <text x="105" y="96" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="60" fill="#0284c7" stroke="#ffffff" stroke-width="2" letter-spacing="-2">XX88</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">xx88</span>
+                    </a>
+                `;
+            }
+
+            if (isKuwinDay) {
+                itemsHtml += `
+                    <a href="https://kuwin-p.com?r=3GKJX1" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #e0f7fa;">
+                            <svg viewBox="0 0 280 110" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="kuwinBg_${day}" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#e0f7fa"/>
+                                        <stop offset="100%" stop-color="#f0fdfa"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="280" height="110" fill="url(#kuwinBg_${day})"/>
+                                <path d="M18,28 L33,28 L33,54 L54,28 L72,28 L47,57 L74,94 L55,94 L37,68 L33,73 L33,94 L18,94 Z" fill="#1384b6"/>
+                                <path d="M78,28 L93,28 L93,68 C93,77 97,81 104,81 C111,81 115,77 115,68 L115,28 L130,28 L130,69 C130,86 120,95 104,95 C88,95 78,86 78,69 Z" fill="#f59e0b"/>
+                                <polygon points="136,28 151,28 159,72 169,28 182,28 192,72 200,28 215,28 200,94 185,94 175,52 165,94 150,94" fill="#1384b6"/>
+                                <circle cx="228" cy="14" r="9.5" fill="#f59e0b"/>
+                                <rect x="220" y="28" width="15" height="66" fill="#1384b6"/>
+                                <polygon points="242,28 256,28 273,67 273,28 286,28 286,94 273,94 255,54 255,94 242,94" fill="#1384b6" transform="scale(0.93, 1) translate(16, 0)"/>
+                            </svg>
+                        </div>
+                        <span class="promo-text">kuwin</span>
+                    </a>
+                `;
+            }
+
+            if (is789FDay) {
+                itemsHtml += `
+                    <a href="https://789f.me?p=4202607261603413" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #e0f2fe;">
+                            <svg viewBox="0 0 260 110" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="snowBg_${day}" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#bae6fd"/>
+                                        <stop offset="65%" stop-color="#e0f2fe"/>
+                                        <stop offset="100%" stop-color="#ffffff"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="260" height="110" fill="url(#snowBg_${day})"/>
+                                <path d="M0,78 Q80,68 160,82 T260,76 L260,110 L0,110 Z" fill="#ffffff" opacity="0.9"/>
+                                <text x="130" y="86" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="76" letter-spacing="-3">
+                                    <tspan fill="#f97316">789</tspan><tspan fill="#0066ff">F</tspan>
+                                </text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">789f</span>
+                    </a>
+                `;
+            }
+
+            if (is789BetDay) {
+                itemsHtml += `
+                    <a href="https://789121.plus/register?r=XKXO0LO" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #066326;">
+                            <svg viewBox="0 0 320 110" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="bet789GreenBg_${day}" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#0a7c32"/>
+                                        <stop offset="55%" stop-color="#066326"/>
+                                        <stop offset="100%" stop-color="#03481b"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="320" height="110" fill="url(#bet789GreenBg_${day})"/>
+                                <circle cx="48" cy="24" r="3" fill="#ffffff" opacity="0.12"/>
+                                <circle cx="240" cy="86" r="4" fill="#ffffff" opacity="0.12"/>
+                                <text x="96" y="88" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="76" fill="#ffffff" letter-spacing="-3">789</text>
+                                <text x="228" y="88" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="76" fill="#f97316" letter-spacing="-2">BET</text>
+                                <path d="M274,14 L302,14 L302,42 L292,47 L292,24 L268,24 Z" fill="#f97316"/>
+                            </svg>
+                        </div>
+                        <span class="promo-text">789bet</span>
+                    </a>
+                `;
+            }
+
+            if (isNew88Day) {
+                itemsHtml += `
+                    <a href="https://123neb28.com?r=DOKKPK" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #1c1c1e;">
+                            <svg viewBox="0 0 300 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="new88Badge_${day}" x1="0" y1="1" x2="1" y2="0">
+                                        <stop offset="0%" stop-color="#f43f5e"/>
+                                        <stop offset="48%" stop-color="#f97316"/>
+                                        <stop offset="100%" stop-color="#f59e0b"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="300" height="120" fill="#1c1c1e"/>
+                                <text x="98" y="82" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="800" font-size="56" fill="#a3a3a3" letter-spacing="-1">NEW</text>
+                                <path d="M206,12 C214,6 226,10 232,18 L272,56 C280,64 280,78 272,86 L246,108 C238,114 224,114 214,108 L184,88 C176,82 175,68 180,58 Z" fill="url(#new88Badge_${day})"/>
+                                <text x="228" y="82" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="56" fill="#ffffff" letter-spacing="-2">88</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">new88</span>
+                    </a>
+                `;
+            }
+
+            if (isRR88Day) {
+                itemsHtml += `
+                    <a href="http://gioithieu.rr3366.com/?referralCode=yxz7811" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #2589f5;">
+                            <svg viewBox="0 0 210 150" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="210" height="150" fill="#2589f5"/>
+                                <path d="M132 34 C122 34 118 22 128 20 C134 19 136 27 132 30 M188 34 C198 34 202 22 192 20 C186 19 184 27 188 30 M132 34 Q146 28 160 34 Q174 28 188 34 M145 32 C140 16 152 10 160 22 C168 10 180 16 175 32 M160 22 L160 11" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="160" cy="8" r="2.5" fill="#ffffff"/>
+                                <text x="64" y="114" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="78" fill="#ffffff" letter-spacing="-4">RR</text>
+                                <text x="160" y="114" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="72" fill="#ffffff" letter-spacing="-3">88</text>
+                                <path d="M12 102 Q75 68 142 98 Q75 78 12 102 Z" fill="#ffffff"/>
+                            </svg>
+                        </div>
+                        <span class="promo-text">rr88</span>
+                    </a>
+                `;
+            }
+
+            if (isSHBETDay) {
+                itemsHtml += `
+                    <a href="https://sssh96.cc?r=GZ0EOR" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #f0f9ff;">
+                            <svg viewBox="0 0 280 110" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="shbetBg_${day}" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#f8fafc"/>
+                                        <stop offset="60%" stop-color="#e0f7fa"/>
+                                        <stop offset="100%" stop-color="#ffffff"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="280" height="110" fill="url(#shbetBg_${day})"/>
+                                <rect x="20" y="21" width="66" height="66" rx="12" fill="#0095b6" transform="rotate(45 53 54)"/>
+                                <g fill="none" stroke="#ffffff" stroke-linecap="round">
+                                    <path d="M38,34 L38,74 M68,34 L68,74" stroke-width="5"/>
+                                    <path d="M33,34 L43,34 M33,74 L43,74 M63,34 L73,34 M63,74 L73,74" stroke-width="2.5"/>
+                                    <path d="M62,38 C53,32 42,38 44,47 C46,55 62,53 63,62 C64,71 51,76 42,70" stroke-width="4.2"/>
+                                </g>
+                                <text x="184" y="74" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-style="italic" font-size="44" fill="#0095b6" letter-spacing="-1">SH BET</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">shbet</span>
+                    </a>
+                `;
+            }
+
+            if (isCM88Day) {
+                itemsHtml += `
+                    <a href="https://m.l2ccm82.link/?id=536321803" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #ffffff;">
+                            <svg viewBox="0 0 260 110" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="260" height="110" fill="#ffffff"/>
+                                <text x="130" y="82" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="68" fill="#2e9e36" letter-spacing="-2">CM88</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">cm88</span>
+                    </a>
+                `;
+            }
+
+            if (isV79Day) {
+                itemsHtml += `
+                    <a href="http://gioithieu.gov79.com/?referralCode=rsy3970" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #f8fafc;">
+                            <svg viewBox="0 0 260 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="260" height="120" fill="#f8fafc"/>
+                                <g stroke="#bae6fd" stroke-width="4" stroke-linecap="round" opacity="0.65">
+                                    <line x1="115" y1="8" x2="115" y2="62"/>
+                                    <line x1="92" y1="21" x2="138" y2="49"/>
+                                    <line x1="138" y1="21" x2="92" y2="49"/>
+                                </g>
+                                <polygon points="222,6 184,54 202,54 176,92 196,92 170,120 260,120 260,52" fill="#4d7c0f" opacity="0.72"/>
+                                <circle cx="236" cy="36" r="5" fill="#dc2626"/>
+                                <circle cx="250" cy="74" r="7" fill="#dc2626"/>
+                                <circle cx="206" cy="48" r="3.5" fill="#fef08a"/>
+                                <text x="130" y="96" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="88" fill="#1d9bf0" letter-spacing="-3">V79</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">v79</span>
+                    </a>
+                `;
+            }
+
+            if (isQQ88Day) {
+                itemsHtml += `
+                    <a href="https://gioithieu.qqasdzxc.com/?referralCode=huu0130" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #046316;">
+                            <svg viewBox="0 0 240 110" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="240" height="110" fill="#046316"/>
+                                <text x="120" y="84" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-style="italic" font-size="72" fill="#ffd700" letter-spacing="-2">QQ88</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">qq88</span>
+                    </a>
+                `;
+            }
+
+            if (isKing88Day) {
+                itemsHtml += `
+                    <a href="https://65king88.com?r=18V08P" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #18181b;">
+                            <svg viewBox="0 0 300 110" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="kingGold_${day}" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#fef08a"/>
+                                        <stop offset="45%" stop-color="#eab308"/>
+                                        <stop offset="75%" stop-color="#fef08a"/>
+                                        <stop offset="100%" stop-color="#ca8a04"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="300" height="110" fill="#18181b"/>
+                                <path d="M18,40 L12,18 L24,27 L31,14 L40,26 L49,9 L58,26 L67,14 L74,27 L86,18 L80,40 Z" fill="url(#kingGold_${day})"/>
+                                <circle cx="12" cy="16" r="2.2" fill="#fef08a"/>
+                                <circle cx="31" cy="12" r="2.5" fill="#fef08a"/>
+                                <circle cx="49" cy="7" r="3" fill="#fef08a"/>
+                                <circle cx="67" cy="12" r="2.5" fill="#fef08a"/>
+                                <circle cx="86" cy="16" r="2.2" fill="#fef08a"/>
+                                <text x="152" y="96" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="64" letter-spacing="-2">
+                                    <tspan fill="#ffffff">KING</tspan><tspan fill="url(#kingGold_${day})">88</tspan>
+                                </text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">king88</span>
+                    </a>
+                `;
+            }
+
+            if (isTT88Day) {
+                itemsHtml += renderTT88Item();
+            }
+
+            if (isXX8Day) {
+                itemsHtml += `
+                    <a href="https://xxyioc.com/?id=624177819" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #fce7f3;">
+                            <svg viewBox="0 0 300 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="xx8Bg_${day}" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#fbcfe8"/>
+                                        <stop offset="55%" stop-color="#fdf2f8"/>
+                                        <stop offset="100%" stop-color="#ffffff"/>
+                                    </linearGradient>
+                                    <mask id="xx8EightMask_${day}">
+                                        <rect x="0" y="0" width="300" height="120" fill="#ffffff"/>
+                                        <circle cx="232" cy="43" r="10.5" fill="#000000"/>
+                                        <path d="M232,63 L235.5,73.5 L246,77 L235.5,80.5 L232,91 L228.5,80.5 L218,77 L228.5,73.5 Z" fill="#000000"/>
+                                    </mask>
+                                </defs>
+                                <rect width="300" height="120" fill="url(#xx8Bg_${day})"/>
+                                <text x="108" y="96" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="94" fill="#e11d48" letter-spacing="-10">XX</text>
+                                <g mask="url(#xx8EightMask_${day})">
+                                    <circle cx="235" cy="43" r="26" fill="#f43f5e" opacity="0.35"/>
+                                    <circle cx="235" cy="77" r="29" fill="#f43f5e" opacity="0.35"/>
+                                    <circle cx="232" cy="43" r="25" fill="#09090b"/>
+                                    <circle cx="232" cy="77" r="28" fill="#09090b"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <span class="promo-text">xx8</span>
+                    </a>
+                `;
+            }
+
+            if (isS8Day) {
+                itemsHtml += `
+                    <a href="https://tjpwph.cc/wap/#/" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #0284ff;">
+                            <svg viewBox="0 0 260 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="260" height="120" fill="#0284ff"/>
+                                <!-- Bông tuyết nhỏ trang trí -->
+                                <circle cx="30" cy="34" r="2.2" fill="#ffffff" opacity="0.8"/>
+                                <circle cx="145" cy="12" r="2.5" fill="#ffffff" opacity="0.85"/>
+                                <circle cx="230" cy="24" r="1.8" fill="#ffffff" opacity="0.7"/>
+                                <circle cx="105" cy="108" r="2" fill="#ffffff" opacity="0.75"/>
+                                <!-- Cây thông Noel và hộp quà nhỏ góc dưới trái -->
+                                <polygon points="20,62 6,86 14,86 4,104 36,104 26,86 34,86" fill="#15803d"/>
+                                <rect x="17" y="104" width="6" height="16" fill="#78350f"/>
+                                <polygon points="20,57 22,62 27,62 23,65 24,70 20,67 16,70 17,65 13,62 18,62" fill="#facc15"/>
+                                <rect x="34" y="102" width="16" height="18" rx="2" fill="#dc2626"/>
+                                <line x1="42" y1="102" x2="42" y2="120" stroke="#fef08a" stroke-width="2"/>
+                                <!-- Chữ S trắng đậm nghiêng -->
+                                <text x="76" y="94" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-style="italic" font-size="92" fill="#ffffff" letter-spacing="-3">S</text>
+                                <!-- Số 8 trắng đậm nghiêng -->
+                                <text x="148" y="94" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-style="italic" font-size="92" fill="#ffffff" letter-spacing="-3">8</text>
+                                <!-- Mũ ông già Noel đỏ đội trên đầu số 8 -->
+                                <g transform="translate(154, 6) rotate(22)">
+                                    <path d="M6,22 C12,4 36,4 44,24 L48,32 L40,32 L38,24 C32,16 18,16 12,24 Z" fill="#ef4444"/>
+                                    <rect x="2" y="20" width="38" height="8" rx="4" fill="#ffffff"/>
+                                    <circle cx="46" cy="34" r="5.5" fill="#ffffff"/>
+                                </g>
+                                <!-- Cánh chim trắng bay sang phải -->
+                                <path d="M174,56 C192,46 212,45 224,43 C218,50 212,53 206,55 C222,52 236,50 246,48 C236,58 222,64 210,67 C222,66 232,65 238,64 C226,74 210,80 196,83 C206,82 214,81 220,80 C208,88 194,94 182,96 Z" fill="#ffffff"/>
+                                <!-- Vòng tròn cuộn phim góc dưới phải số 8 -->
+                                <circle cx="168" cy="82" r="24" fill="#ffffff" stroke="#0284ff" stroke-width="3.5"/>
+                                <circle cx="168" cy="69" r="5" fill="#0284ff"/>
+                                <circle cx="180" cy="78" r="5" fill="#0284ff"/>
+                                <circle cx="176" cy="92" r="5" fill="#0284ff"/>
+                                <circle cx="160" cy="92" r="5" fill="#0284ff"/>
+                                <circle cx="156" cy="78" r="5" fill="#0284ff"/>
+                            </svg>
+                        </div>
+                        <span class="promo-text">s8</span>
+                    </a>
+                `;
+            }
+
+            if (isOK9Day) {
+                itemsHtml += `
+                    <a href="https://aoook1e.top/vit/entry/login/?type=reg&state=rfc&code=118780191" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #ffffff;">
+                            <svg viewBox="0 0 210 150" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="210" height="150" fill="#ffffff"/>
+                                <circle cx="58" cy="75" r="28" fill="none" stroke="#37a343" stroke-width="13"/>
+                                <polygon points="58,61 61.5,70.5 71.5,70.8 63.6,76.8 66.4,86.5 58,80.8 49.6,86.5 52.4,76.8 44.5,70.8 54.5,70.5" fill="#37a343"/>
+                                <text x="142" y="102" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="76" fill="#37a343" letter-spacing="-3">K9</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">ok9</span>
+                    </a>
+                `;
+            }
+
+            if (isOKKingDay) {
+                itemsHtml += renderOKKingItem();
+            }
+
+            if (is789WinDay) {
+                itemsHtml += render789WinItem();
+            }
+
+            if (is8KBetDay) {
+                itemsHtml += render8KBetItem();
+            }
+
+            if (isE39Day) {
+                itemsHtml += `
+                    <a href="http://gioithieu.bete39.com/?referralCode=eba6861" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #ffedd5;">
+                            <svg viewBox="0 0 300 115" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="e39Bg_${day}" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#ffedd5"/>
+                                        <stop offset="65%" stop-color="#fff7ed"/>
+                                        <stop offset="100%" stop-color="#ffffff"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="300" height="115" fill="url(#e39Bg_${day})"/>
+                                <circle cx="48" cy="24" r="3.5" fill="#ffffff" opacity="0.8"/>
+                                <circle cx="148" cy="18" r="3" fill="#ffffff" opacity="0.75"/>
+                                <circle cx="255" cy="28" r="4" fill="#ffffff" opacity="0.8"/>
+                                <g fill="#f97316" transform="translate(14, 14)">
+                                    <path d="M0,0 H78 V20 H22 V34 H72 V52 H22 V67 H78 V87 H0 Z"/>
+                                    <path d="M108,0 H156 C168,0 174,6 174,18 V33 C174,39 170,42 164,43.5 C170,45 174,48 174,54 V69 C174,81 168,87 156,87 H108 C96,87 90,81 90,69 V58 H112 V67 H152 V53 H118 V34 H152 V20 H112 V29 H90 V18 C90,6 96,0 108,0 Z"/>
+                                    <path d="M204,0 H252 C264,0 270,6 270,18 V69 C270,81 264,87 252,87 H192 V67 H248 V53 H204 C192,53 186,47 186,35 V18 C186,6 192,0 204,0 Z M208,20 V34 H248 V20 Z"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <span class="promo-text">e39</span>
+                    </a>
+                `;
+            }
+
+            if (isNN88Day) {
+                itemsHtml += `
+                    <a href="https://nn88.love/?id=661265579" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #141414;">
+                            <svg viewBox="0 0 230 110" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="nnGoldGrad_${day}" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#fde08d"/>
+                                        <stop offset="50%" stop-color="#f6ad3c"/>
+                                        <stop offset="100%" stop-color="#e08916"/>
+                                    </linearGradient>
+                                    <linearGradient id="nnSilverGrad_${day}" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#ffffff"/>
+                                        <stop offset="48%" stop-color="#d4d4d8"/>
+                                        <stop offset="52%" stop-color="#ffffff"/>
+                                        <stop offset="100%" stop-color="#a1a1aa"/>
+                                    </linearGradient>
+                                    <pattern id="nnStripeMask_${day}" width="10" height="7" patternUnits="userSpaceOnUse">
+                                        <rect x="0" y="0" width="10" height="5" fill="#ffffff"/>
+                                        <rect x="0" y="5" width="10" height="2" fill="#000000"/>
+                                    </pattern>
+                                    <mask id="leftNMask_${day}">
+                                        <rect x="0" y="0" width="27" height="110" fill="url(#nnStripeMask_${day})"/>
+                                        <rect x="27" y="0" width="203" height="110" fill="#ffffff"/>
+                                    </mask>
+                                </defs>
+                                <rect width="230" height="110" fill="#141414"/>
+                                <text x="64" y="88" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="82" fill="url(#nnGoldGrad_${day})" mask="url(#leftNMask_${day})" letter-spacing="-3">Nn</text>
+                                <text x="166" y="88" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="82" fill="url(#nnSilverGrad_${day})" letter-spacing="-3">88</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">nn88</span>
+                    </a>
+                `;
+            }
+
+            if (isVVVwinDay) {
+                itemsHtml += renderVVVwinItem();
+            }
+
+            if (isU888Day) {
+                itemsHtml += renderU888Item();
+            }
+
+            if (isMM88Day) {
+                itemsHtml += `
+                    <a href="http://gioithieu.008mm88.com/?referralCode=dze5518" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #b91c1c;">
+                            <svg viewBox="0 0 210 150" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="210" height="150" fill="#b91c1c"/>
+                                <text x="105" y="98" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="56" fill="#ffffff" letter-spacing="-2">MM88</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">mm88</span>
+                    </a>
+                `;
+            }
+
+            if (isF168Day) {
+                itemsHtml += `
+                    <a href="https://www.homef168.vip/?id=137643564" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #ffffff;">
+                            <svg viewBox="0 0 260 110" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="260" height="110" fill="#ffffff"/>
+                                <path d="M58,8 L14,56 L36,56 L22,98 L74,45 L51,45 Z" fill="#f97316"/>
+                                <path d="M36,41 L58,41 L54,48 L41,48 L39,53 L50,53 L47,59 L36,59 L31,72 L25,72 Z" fill="#ffffff"/>
+                                <text x="165" y="81" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="60" fill="#f97316" letter-spacing="-2">F168</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">f168</span>
+                    </a>
+                `;
+            }
+
+            if (is32WinDay) {
+                itemsHtml += render32WinItem();
+            }
+
+            if (isJun88Day) {
+                itemsHtml += `
+                    <a href="https://www.1cjuu8nk.love/?af=luckysun239" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #179bd7;">
+                            <svg viewBox="0 0 260 110" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="260" height="110" fill="#179bd7"/>
+                                <path d="M18,22 C18,12 26,10 36,13 L82,36 C93,42 93,68 82,74 L36,97 C26,100 18,98 18,88 Z" fill="#ffffff"/>
+                                <path d="M56,16 L66,16 L66,68 C66,84 55,91 41,91 C31,91 25,86 23,78 L33,73 C35,78 38,80 42,80 C50,80 56,75 56,66 Z" fill="#179bd7"/>
+                                <text x="174" y="76" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="800" font-size="48" fill="#ffffff" letter-spacing="-1">Jun88</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">jun88</span>
+                    </a>
+                `;
+            }
+
+            if (isFly88Day) {
+                itemsHtml += `
+                    <a href="https://fly88win.cc/?id=647892494" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #e0f2fe;">
+                            <svg viewBox="0 0 320 115" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="fly88Sky_${day}" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#bae6fd"/>
+                                        <stop offset="65%" stop-color="#e0f2fe"/>
+                                        <stop offset="100%" stop-color="#ffffff"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="320" height="115" fill="url(#fly88Sky_${day})"/>
+                                <!-- Biểu tượng máy bay giấy xanh dương bay chếch lên -->
+                                <g transform="translate(12, 16)">
+                                    <polygon points="4,30 82,6 24,46" fill="#00a2d9"/>
+                                    <polygon points="24,46 82,6 32,54 32,74 44,58" fill="#0088ba"/>
+                                    <polygon points="32,54 82,6 54,70" fill="#00a2d9"/>
+                                </g>
+                                <!-- Chữ FLY88 màu xanh dương sáng đậm -->
+                                <text x="206" y="82" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="64" fill="#00a2d9" letter-spacing="-2">FLY88</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">fly88</span>
+                    </a>
+                `;
+            }
+
+            if (is99OKDay) {
+                itemsHtml += render99OKItem();
+            }
+
+            if (isGood88Day) {
+                itemsHtml += renderGood88Item();
+            }
+
+            if (isAO88Day) {
+                itemsHtml += `
+                    <a href="https://ao88vip.com?p=1020261210672557" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #6b0000;">
+                            <svg viewBox="0 0 320 110" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <radialGradient id="ao88Bg_${day}" cx="50%" cy="50%" r="65%">
+                                        <stop offset="0%" stop-color="#8a0303"/>
+                                        <stop offset="100%" stop-color="#580000"/>
+                                    </radialGradient>
+                                </defs>
+                                <rect width="320" height="110" fill="url(#ao88Bg_${day})"/>
+                                <!-- Dây treo và quả châu Giáng sinh trang trí góc trái -->
+                                <line x1="10" y1="0" x2="10" y2="24" stroke="#f8fafc" stroke-width="1" opacity="0.7"/>
+                                <line x1="18" y1="0" x2="18" y2="38" stroke="#f8fafc" stroke-width="1" opacity="0.7"/>
+                                <circle cx="10" cy="34" r="12" fill="#15803d"/>
+                                <circle cx="18" cy="54" r="16" fill="#dc2626"/>
+                                <circle cx="13" cy="49" r="3" fill="#ffffff" opacity="0.45"/>
+                                <!-- Chữ A màu vàng tươi -->
+                                <text x="68" y="92" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="94" fill="#ffff00" letter-spacing="-2">A</text>
+                                <!-- Chữ O cách điệu hình tròn đỏ ngôi sao vàng năm cánh -->
+                                <circle cx="142" cy="56" r="36" fill="#dc2626"/>
+                                <polygon points="142,35 147,50 163,50 150,59 155,74 142,65 129,74 134,59 121,50 137,50" fill="#ffff00"/>
+                                <!-- Số 88 màu vàng tươi đậm nét -->
+                                <text x="242" y="92" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="94" fill="#ffff00" letter-spacing="-4">88</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">ao88</span>
+                </a>
+                `;
+            }
+
+            if (is79KingDay) {
+                itemsHtml += `
+                    <a href="https://79king3.pages.dev/" target="_blank" rel="noopener noreferrer" class="promo-item">
+                        <div class="promo-thumb" style="background: #c5dec9;">
+                            <svg viewBox="0 0 320 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="king79Gold_${day}" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#fef08a"/>
+                                        <stop offset="48%" stop-color="#facc15"/>
+                                        <stop offset="100%" stop-color="#eab308"/>
+                                    </linearGradient>
+                                    <linearGradient id="king79Red_${day}" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#ef4444"/>
+                                        <stop offset="55%" stop-color="#dc2626"/>
+                                        <stop offset="100%" stop-color="#b91c1c"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="320" height="120" fill="#c5dec9"/>
+                                <!-- Số 79 đỏ đậm viền vàng cam nổi 3D -->
+                                <text x="72" y="102" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="108" fill="#78350f" letter-spacing="-6" transform="translate(2, 3)">79</text>
+                                <text x="72" y="102" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="108" fill="url(#king79Red_${day})" stroke="url(#king79Gold_${day})" stroke-width="6" paint-order="stroke" letter-spacing="-6">79</text>
+                                <!-- Vương miện vàng phía trên chữ K -->
+                                <g transform="translate(148, 12)">
+                                    <path d="M8,36 L2,10 L15,21 L24,7 L33,21 L46,10 L40,36 Z" fill="#78350f" transform="translate(1.5, 2)"/>
+                                    <path d="M8,36 L2,10 L15,21 L24,7 L33,21 L46,10 L40,36 Z" fill="url(#king79Gold_${day})" stroke="#b45309" stroke-width="1.5" stroke-linejoin="round"/>
+                                    <circle cx="2" cy="8" r="3" fill="#fef08a" stroke="#b45309" stroke-width="1"/>
+                                    <circle cx="24" cy="5" r="3.5" fill="#fef08a" stroke="#b45309" stroke-width="1"/>
+                                    <circle cx="46" cy="8" r="3" fill="#fef08a" stroke="#b45309" stroke-width="1"/>
+                                </g>
+                                <!-- Chữ .COM màu vàng phía trên chữ ING -->
+                                <text x="244" y="47" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="34" fill="#78350f" letter-spacing="-0.5" transform="translate(1.5, 2)">.COM</text>
+                                <text x="244" y="47" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="900" font-size="34" fill="url(#king79Gold_${day})" stroke="#b45309" stroke-width="2" paint-order="stroke" letter-spacing="-0.5">.COM</text>
+                                <!-- Chữ KING màu vàng rực đậm nét bên dưới -->
+                                <text x="224" y="102" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="64" fill="#78350f" letter-spacing="-2" transform="translate(2, 3)">KING</text>
+                                <text x="224" y="102" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="64" fill="url(#king79Gold_${day})" stroke="#b45309" stroke-width="2.5" paint-order="stroke" letter-spacing="-2">KING</text>
+                            </svg>
+                        </div>
+                        <span class="promo-text">79king</span>
+                    </a>
+                `;
+            }
+
+            htmlContent += `
+                <div id="ngay-${dayDisplay}" class="day-row">
+                    <div class="day-label">Ngày ${dayDisplay}</div>
+                    <div class="items-list">
+                        ${itemsHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        container.innerHTML = htmlContent;
+    </script>
+
+</body>
+</html>
